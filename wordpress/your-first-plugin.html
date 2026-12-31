@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="description" content="Create a plugin from a single file, activate it and see how WordPress loads it." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Lumitum Oy" />
+    <meta name="theme-color" content="#06111f" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:title" content="Your first plugin · Learn WordPress Plugins with Lumitum" />
+    <meta property="og:description" content="Create a plugin from a single file, activate it and see how WordPress loads it." />
+    <title>Your first plugin · Learn WordPress Plugins with Lumitum</title>
+    <link rel="canonical" href="https://www.lumitum.com/lumitum-courses/wordpress/your-first-plugin.html" />
+    <link rel="icon" href="../.assets/favicon.ico" sizes="any" />
+    <link rel="icon" href="../.assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../.assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../.assets/main.css?v=1" type="text/css" />
+    <script src="../.assets/main.js?v=1" type="module"></script>
+  </head>
+  <body class="bg-grid" data-root="../" data-course="wordpress" data-tone="wordpress" data-episode="your-first-plugin">
+    <a class="skip" href="#page-content">Skip to content</a>
+
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="../index.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12234a"/><stop offset="1" stop-color="#050b16"/></linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="#93c5fd" stroke-opacity="0.25" stroke-width="1.5"/>
+  <path transform="translate(32 33) scale(0.046) translate(-626 -604)" fill="#ffffff" fill-rule="evenodd" d="M 606.500 220.649 C 604.850 220.842, 599.225 221.478, 594 222.062 C 542.631 227.812, 490.741 249.736, 449 283.325 C 431.085 297.741, 410.154 320.117, 396.010 339.973 C 370.534 375.738, 352.786 421.145, 347.925 463 C 347.254 468.775, 346.320 473.998, 345.849 474.607 C 345.378 475.215, 341.282 476.017, 336.747 476.388 C 317.159 477.992, 290.554 483.850, 272.475 490.540 C 226.100 507.701, 185.156 538.430, 155.182 578.571 C 125.150 618.790, 108.359 661.315, 102.959 710.830 C 101.047 728.358, 102.188 760.880, 105.350 779 C 117.784 850.249, 159.895 912.889, 221 951.031 C 244.037 965.410, 274.818 977.565, 301.980 983.009 C 322.122 987.046, 338.244 988.209, 368.500 987.811 C 399.145 987.407, 401.823 986.761, 412.017 977.324 C 436.258 954.881, 426.459 914.865, 394.650 906.395 C 391.011 905.426, 382.812 905.020, 366.711 905.012 C 354.176 905.005, 339.551 904.526, 334.211 903.946 C 261.442 896.050, 203.990 843.867, 188.006 771.150 C 178.187 726.482, 188.167 676.618, 214.881 636.870 C 248.002 587.587, 303.102 558.145, 362.500 557.990 C 380.015 557.945, 389.391 556.511, 397.569 552.628 C 409.865 546.788, 417.678 537.983, 421.977 525.117 C 423.644 520.132, 424.311 514.658, 425.028 500.117 C 426.674 466.703, 432.337 444.110, 446.004 416.432 C 478.063 351.510, 541.726 308.848, 613.698 304.058 C 662.370 300.818, 709.459 315.310, 749.500 345.851 C 758.497 352.714, 777.410 371.441, 784.491 380.500 C 812.566 416.412, 828 460.075, 828 503.587 C 828 510.264, 828.456 518.151, 829.014 521.114 C 831.996 536.955, 845.401 551.271, 861.350 555.647 C 864.491 556.509, 875.667 557.413, 890 557.966 C 919.670 559.110, 930.078 560.848, 950.586 568.087 C 977.220 577.487, 998.810 591.636, 1019.732 613.399 C 1045.903 640.622, 1061.872 673.675, 1067.609 712.500 C 1069.848 727.649, 1069.128 753.398, 1066.057 768 C 1053.698 826.759, 1015.005 873.391, 960.771 894.886 C 950.623 898.908, 940.420 901.628, 927 903.888 C 904.088 907.747, 894.624 913.898, 887.188 929.765 C 884.781 934.900, 884.500 936.651, 884.500 946.500 C 884.500 956.775, 884.708 957.940, 887.665 964.180 C 891.901 973.121, 897.767 979.269, 905.864 983.250 C 912.229 986.380, 912.914 986.498, 924.486 986.458 C 966.589 986.310, 1024.890 961.794, 1064.894 927.414 C 1093.587 902.755, 1119.133 866.997, 1132.859 832.280 C 1146.138 798.692, 1151 772.883, 1151 735.976 C 1151 695.389, 1143.812 662.318, 1127.206 626.500 C 1096.664 560.622, 1041.405 510.580, 974.380 488.102 C 957.861 482.562, 935.604 477.763, 918.670 476.089 C 912.713 475.500, 907.471 474.791, 907.022 474.513 C 906.572 474.235, 905.894 470.744, 905.516 466.754 C 904.350 454.452, 899.141 429.701, 894.893 416.282 C 873.438 348.496, 827.366 291.987, 764.346 256.163 C 723.061 232.694, 672.881 219.698, 625.293 220.150 C 616.607 220.232, 608.150 220.457, 606.500 220.649 M 526.398 519.889 C 509.704 524.669, 496.093 539.341, 493.005 555.886 C 492.354 559.378, 492 629.385, 492 754.926 C 492 925.684, 492.181 949.276, 493.533 954.465 C 497.034 967.905, 505.565 978.215, 518.448 984.576 L 526.395 988.500 665.883 988.767 C 791.218 989.007, 805.935 988.872, 810.935 987.436 C 826.624 982.929, 839.288 968.042, 842.277 950.594 C 845.272 933.111, 836.171 913.480, 820.786 904.235 C 810.320 897.945, 812.110 898.037, 699 898.014 C 599.182 897.993, 596.416 897.942, 593.304 896.044 C 591.547 894.972, 589.297 892.856, 588.304 891.342 C 586.588 888.724, 586.475 880.372, 586 721.044 L 585.500 553.500 583.334 548.219 C 578.298 535.938, 570.891 527.932, 559.643 522.611 C 549.200 517.670, 537.496 516.712, 526.398 519.889"/>
+</svg><span>Lumitum</span></a>
+        <nav aria-label="Main">
+          <a href="../index.html#courses">Courses</a>
+          <button type="button" data-unlock>Enter licence key</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="page-content">
+      <div class="wrap lesson">
+        <nav class="toc" aria-label="Episodes">
+          <details>
+            <summary>WordPress plugins: episode 1 of 12</summary>
+            <ol class="episodes">
+              <li data-slug="your-first-plugin"><a href="your-first-plugin.html" aria-current="page"><span class="no">1</span><span class="name">Your first plugin</span><span class="state"></span></a></li>
+              <li data-slug="actions-and-filters"><a href="actions-and-filters.html"><span class="no">2</span><span class="name">Actions and filters</span><span class="state"></span></a></li>
+              <li data-slug="shortcodes-and-safe-output"><a href="shortcodes-and-safe-output.html"><span class="no">3</span><span class="name">Shortcodes and safe output</span><span class="state"></span></a></li>
+              <li data-slug="content-types" data-paid><a href="content-types.html"><span class="no">4</span><span class="name">Content types and taxonomies</span><span class="state">Locked</span></a></li>
+              <li data-slug="custom-fields" data-paid><a href="custom-fields.html"><span class="no">5</span><span class="name">Fields for your content</span><span class="state">Locked</span></a></li>
+              <li data-slug="settings" data-paid><a href="settings.html"><span class="no">6</span><span class="name">A settings page</span><span class="state">Locked</span></a></li>
+              <li data-slug="queries-and-caching" data-paid><a href="queries-and-caching.html"><span class="no">7</span><span class="name">Queries and caching</span><span class="state">Locked</span></a></li>
+              <li data-slug="blocks" data-paid><a href="blocks.html"><span class="no">8</span><span class="name">A block for the editor</span><span class="state">Locked</span></a></li>
+              <li data-slug="your-own-table" data-paid><a href="your-own-table.html"><span class="no">9</span><span class="name">Your own database table</span><span class="state">Locked</span></a></li>
+              <li data-slug="rest-api" data-paid><a href="rest-api.html"><span class="no">10</span><span class="name">The REST API</span><span class="state">Locked</span></a></li>
+              <li data-slug="cron-mail-and-http" data-paid><a href="cron-mail-and-http.html"><span class="no">11</span><span class="name">Scheduled tasks, mail and other servers</span><span class="state">Locked</span></a></li>
+              <li data-slug="release-and-maintenance" data-paid><a href="release-and-maintenance.html"><span class="no">12</span><span class="name">Release and maintenance</span><span class="state">Locked</span></a></li>
+            </ol>
+          </details>
+        </nav>
+        <article>
+          <p class="crumb"><a href="index.html">Learn WordPress Plugins with Lumitum</a>, episode 1</p>
+          <h1>Your first plugin</h1>
+          <p class="lead">Create a plugin from a single file, activate it and see how WordPress loads it.</p>
+
+          <div id="episode">
+            <h2 id="what-a-plugin-is">What a plugin is</h2>
+            <p>A <strong>plugin</strong> is PHP code that WordPress loads in addition to its own. It can add functions, change existing ones or remove them. A small one is a single file, a big one a whole application.</p>
+            <p>Why not simply edit the files of WordPress? Because the next update replaces them, and your work would be gone. The rule that everything in this course builds on is: <strong>never change core</strong>. A plugin stays when WordPress is updated and also when the theme is changed.</p>
+            <div class="table">
+              <table>
+                <thead>
+                  <tr><th>Where does it belong?</th><th></th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>How something <strong>looks</strong></td><td>theme</td></tr>
+                  <tr><td>What the site <strong>can do</strong></td><td>plugin</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>If content disappears when someone switches the theme, the code was in the wrong place.</p>
+
+            <h2 id="how-this-course-works">How this course works</h2>
+            <p>You build <strong>Event Board</strong>, a plugin that manages events. Each episode adds a part.</p>
+            <ul>
+              <li><strong>WordPress code</strong> is for a site on your own computer. The label above the code names the file.</li>
+              <li><strong>Exercises</strong> run here in the browser in plain PHP. In them you rebuild the core idea of a WordPress feature.</li>
+            </ul>
+            <aside class="note">
+              <strong>A local site</strong>
+              <p>You need WordPress on your own computer, never a live site. Good ways are a desktop app such as Local or Studio, the command line tool <code>wp-env</code>, or a web server with PHP and MariaDB. Any of them works for this course.</p>
+            </aside>
+
+            <h2 id="the-smallest-plugin">The smallest plugin</h2>
+            <p>Create the folder <code>wp-content/plugins/event-board</code> and in it one file:</p>
+            <pre data-lang="php" data-file="event-board.php">
+&lt;?php
+/**
+ * Plugin Name: Event Board
+ * Description: Publishes events and collects sign-ups.
+ * Version:     1.0.0
+ * Author:      Your Name
+ * License:     GPL-2.0-or-later
+ * Text Domain: event-board
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+define( 'EVENTBOARD_VERSION', '1.0.0' );
+define( 'EVENTBOARD_FILE', __FILE__ );
+
+foreach ( glob( __DIR__ . '/includes/*.php' ) as $eventboard_file ) {
+	require_once $eventboard_file;
+}</pre>
+            <ul>
+              <li>The comment at the top is the <strong>plugin header</strong>. WordPress reads it, and <code>Plugin Name</code> is the only line it needs.</li>
+              <li><code>ABSPATH</code> exists only when WordPress is running. If someone opens the file directly in the browser, it stops at once.</li>
+              <li>The loop loads all files in the folder <code>includes</code>. So you can add a file for each topic and never have to touch this one again.</li>
+            </ul>
+            <p>Open <strong>Plugins</strong> in the admin area. Event Board is in the list. Activate it. Nothing visible happens yet, but your code now runs on every request.</p>
+
+            <h2 id="a-sign-of-life">A sign of life</h2>
+            <pre data-lang="php" data-file="includes/footer.php">
+&lt;?php
+defined( 'ABSPATH' ) || exit;
+
+add_action( 'wp_footer', 'eventboard_footer_note' );
+
+function eventboard_footer_note() {
+	echo '&lt;p class="eventboard-note"&gt;Events by Event Board&lt;/p&gt;';
+}</pre>
+            <p>Reload the front page: the text is at the bottom. <code>add_action</code> tells WordPress "when you reach the footer, call this function". This is a <strong>hook</strong>, the topic of the next episode.</p>
+
+            <h2 id="names-that-do-not-collide">Names that do not collide</h2>
+            <p>All plugins share one space of names. If two of them define a function <code>get_events</code>, PHP stops with a fatal error and the site is down. So give everything a prefix of your own: functions, constants, options and post types. In this course it is <code>eventboard_</code>. Larger plugins use PHP namespaces for the same purpose.</p>
+            <section class="quiz">
+              <h3>Check yourself</h3>
+              <p>A shop's plugin contains a function <code>send_mail()</code>. What is the risk?</p>
+              <ul>
+                <li>The name is too short for PHP <small>PHP does not care about the length.</small></li>
+                <li data-right>Another plugin may define the same name, and then the whole site fails <small>Right. <code>myshop_send_mail()</code> or a namespace prevents it.</small></li>
+                <li>WordPress calls it automatically <small>WordPress calls only what you have attached to a hook.</small></li>
+              </ul>
+            </section>
+
+            <h2 id="coding-style">Coding style</h2>
+            <p>You will notice spaces inside the parentheses and tabs at the start of lines. That is the official WordPress style. You do not have to like it, but others will find their way around your code more easily. The tool PHP_CodeSniffer with the WordPress rules checks it for you.</p>
+
+            <h2 id="seeing-errors">Seeing errors</h2>
+            <p>Add this to <code>wp-config.php</code> on your <strong>local</strong> site:</p>
+            <pre data-lang="php">
+define( 'WP_DEBUG', true );
+define( 'WP_DEBUG_LOG', true );      // writes to wp-content/debug.log
+define( 'WP_DEBUG_DISPLAY', false );</pre>
+            <p>Keep the log open while you work. A clean log is the easiest quality check there is. If a plugin breaks the site completely, rename its folder, and WordPress deactivates it.</p>
+
+            <h2 id="rebuild-it-reading-the-header">Rebuild it: reading the header</h2>
+            <section class="exercise" data-lang="php">
+              <h3>Exercise: What is this plugin called?</h3>
+              <p>Write <code>pluginHeader</code>. It finds the lines of the form <code>Name: value</code> in the comment and returns the values for the requested names. Missing ones become an empty text.</p>
+              <pre class="starter">
+&lt;?php
+declare(strict_types=1);
+
+function pluginHeader(string $source, array $names): array
+{
+    return [];
+}
+
+$source = &lt;&lt;&lt;'TEXT'
+/**
+ * Plugin Name: Event Board
+ * Version:     1.0.0
+ * License:     GPL-2.0-or-later
+ */
+TEXT;
+
+print_r(pluginHeader($source, ['Plugin Name', 'Version', 'Author']));</pre>
+              <pre class="expect">
+Array
+(
+    [Plugin Name] =&gt; Event Board
+    [Version] =&gt; 1.0.0
+    [Author] =&gt; 
+)</pre>
+              <p class="hint">For each name, search with <code>preg_match('/^[ \t*]*' . preg_quote($name, '/') . ':(.*)$/m', $source, $found)</code>. The <code>m</code> lets <code>^</code> and <code>$</code> match at every line. <code>trim</code> removes the spaces around the value.</p>
+              <pre class="solution">
+&lt;?php
+declare(strict_types=1);
+
+function pluginHeader(string $source, array $names): array
+{
+    $header = [];
+    foreach ($names as $name) {
+        $pattern = '/^[ \t*]*' . preg_quote($name, '/') . ':(.*)$/m';
+        $header[$name] = preg_match($pattern, $source, $found) ? trim($found[1]) : '';
+    }
+    return $header;
+}
+
+$source = &lt;&lt;&lt;'TEXT'
+/**
+ * Plugin Name: Event Board
+ * Version:     1.0.0
+ * License:     GPL-2.0-or-later
+ */
+TEXT;
+
+print_r(pluginHeader($source, ['Plugin Name', 'Version', 'Author']));</pre>
+            </section>
+            <p>This is almost exactly how WordPress does it. It does not run your file to show the plugin list. It only reads the comment.</p>
+
+            <h2 id="recap">Recap</h2>
+            <ul>
+              <li>Functions belong in plugins, looks belong in themes.</li>
+              <li>One file with a header is enough for a plugin.</li>
+              <li>Give every name a prefix.</li>
+              <li>Work with <code>WP_DEBUG</code> on a local site.</li>
+            </ul>
+          </div>
+
+          <nav class="pager" aria-label="Episode navigation">
+            <span></span>
+            <a class="button" data-finish href="actions-and-filters.html">Finish and continue: Actions and filters</a>
+          </nav>
+        </article>
+      </div>
+    </main>
+
+    <footer id="page-footer" class="bottom">
+      <div class="wrap">
+        <ul>
+          <li><a href="https://www.lumitum.com">Lumitum Oy</a> © <span id="footer-year">2027</span></li>
+          <li>Business ID: 3126163-3</li>
+        </ul>
+        <p>Progress is stored only in this browser. No account, no tracking.</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="description" content="Meet the tea shop, and get data out of it with SELECT." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Lumitum Oy" />
+    <meta name="theme-color" content="#06111f" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:title" content="Asking a database your first questions · Learn Databases with Lumitum" />
+    <meta property="og:description" content="Meet the tea shop, and get data out of it with SELECT." />
+    <title>Asking a database your first questions · Learn Databases with Lumitum</title>
+    <link rel="canonical" href="https://www.lumitum.com/lumitum-courses/databases/first-questions.html" />
+    <link rel="icon" href="../.assets/favicon.ico" sizes="any" />
+    <link rel="icon" href="../.assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../.assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../.assets/main.css?v=1" type="text/css" />
+    <script src="../.assets/main.js?v=1" type="module"></script>
+  </head>
+  <body class="bg-grid" data-root="../" data-course="databases" data-tone="databases" data-episode="first-questions">
+    <a class="skip" href="#page-content">Skip to content</a>
+
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="../index.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12234a"/><stop offset="1" stop-color="#050b16"/></linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="#93c5fd" stroke-opacity="0.25" stroke-width="1.5"/>
+  <path transform="translate(32 33) scale(0.046) translate(-626 -604)" fill="#ffffff" fill-rule="evenodd" d="M 606.500 220.649 C 604.850 220.842, 599.225 221.478, 594 222.062 C 542.631 227.812, 490.741 249.736, 449 283.325 C 431.085 297.741, 410.154 320.117, 396.010 339.973 C 370.534 375.738, 352.786 421.145, 347.925 463 C 347.254 468.775, 346.320 473.998, 345.849 474.607 C 345.378 475.215, 341.282 476.017, 336.747 476.388 C 317.159 477.992, 290.554 483.850, 272.475 490.540 C 226.100 507.701, 185.156 538.430, 155.182 578.571 C 125.150 618.790, 108.359 661.315, 102.959 710.830 C 101.047 728.358, 102.188 760.880, 105.350 779 C 117.784 850.249, 159.895 912.889, 221 951.031 C 244.037 965.410, 274.818 977.565, 301.980 983.009 C 322.122 987.046, 338.244 988.209, 368.500 987.811 C 399.145 987.407, 401.823 986.761, 412.017 977.324 C 436.258 954.881, 426.459 914.865, 394.650 906.395 C 391.011 905.426, 382.812 905.020, 366.711 905.012 C 354.176 905.005, 339.551 904.526, 334.211 903.946 C 261.442 896.050, 203.990 843.867, 188.006 771.150 C 178.187 726.482, 188.167 676.618, 214.881 636.870 C 248.002 587.587, 303.102 558.145, 362.500 557.990 C 380.015 557.945, 389.391 556.511, 397.569 552.628 C 409.865 546.788, 417.678 537.983, 421.977 525.117 C 423.644 520.132, 424.311 514.658, 425.028 500.117 C 426.674 466.703, 432.337 444.110, 446.004 416.432 C 478.063 351.510, 541.726 308.848, 613.698 304.058 C 662.370 300.818, 709.459 315.310, 749.500 345.851 C 758.497 352.714, 777.410 371.441, 784.491 380.500 C 812.566 416.412, 828 460.075, 828 503.587 C 828 510.264, 828.456 518.151, 829.014 521.114 C 831.996 536.955, 845.401 551.271, 861.350 555.647 C 864.491 556.509, 875.667 557.413, 890 557.966 C 919.670 559.110, 930.078 560.848, 950.586 568.087 C 977.220 577.487, 998.810 591.636, 1019.732 613.399 C 1045.903 640.622, 1061.872 673.675, 1067.609 712.500 C 1069.848 727.649, 1069.128 753.398, 1066.057 768 C 1053.698 826.759, 1015.005 873.391, 960.771 894.886 C 950.623 898.908, 940.420 901.628, 927 903.888 C 904.088 907.747, 894.624 913.898, 887.188 929.765 C 884.781 934.900, 884.500 936.651, 884.500 946.500 C 884.500 956.775, 884.708 957.940, 887.665 964.180 C 891.901 973.121, 897.767 979.269, 905.864 983.250 C 912.229 986.380, 912.914 986.498, 924.486 986.458 C 966.589 986.310, 1024.890 961.794, 1064.894 927.414 C 1093.587 902.755, 1119.133 866.997, 1132.859 832.280 C 1146.138 798.692, 1151 772.883, 1151 735.976 C 1151 695.389, 1143.812 662.318, 1127.206 626.500 C 1096.664 560.622, 1041.405 510.580, 974.380 488.102 C 957.861 482.562, 935.604 477.763, 918.670 476.089 C 912.713 475.500, 907.471 474.791, 907.022 474.513 C 906.572 474.235, 905.894 470.744, 905.516 466.754 C 904.350 454.452, 899.141 429.701, 894.893 416.282 C 873.438 348.496, 827.366 291.987, 764.346 256.163 C 723.061 232.694, 672.881 219.698, 625.293 220.150 C 616.607 220.232, 608.150 220.457, 606.500 220.649 M 526.398 519.889 C 509.704 524.669, 496.093 539.341, 493.005 555.886 C 492.354 559.378, 492 629.385, 492 754.926 C 492 925.684, 492.181 949.276, 493.533 954.465 C 497.034 967.905, 505.565 978.215, 518.448 984.576 L 526.395 988.500 665.883 988.767 C 791.218 989.007, 805.935 988.872, 810.935 987.436 C 826.624 982.929, 839.288 968.042, 842.277 950.594 C 845.272 933.111, 836.171 913.480, 820.786 904.235 C 810.320 897.945, 812.110 898.037, 699 898.014 C 599.182 897.993, 596.416 897.942, 593.304 896.044 C 591.547 894.972, 589.297 892.856, 588.304 891.342 C 586.588 888.724, 586.475 880.372, 586 721.044 L 585.500 553.500 583.334 548.219 C 578.298 535.938, 570.891 527.932, 559.643 522.611 C 549.200 517.670, 537.496 516.712, 526.398 519.889"/>
+</svg><span>Lumitum</span></a>
+        <nav aria-label="Main">
+          <a href="../index.html#courses">Courses</a>
+          <button type="button" data-unlock>Enter licence key</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="page-content">
+      <div class="wrap lesson">
+        <nav class="toc" aria-label="Episodes">
+          <details>
+            <summary>Databases: episode 1 of 17</summary>
+            <ol class="episodes">
+              <li data-slug="first-questions"><a href="first-questions.html" aria-current="page"><span class="no">1</span><span class="name">Asking a database your first questions</span><span class="state"></span></a></li>
+              <li data-slug="filtering-and-sorting"><a href="filtering-and-sorting.html"><span class="no">2</span><span class="name">Filtering and sorting</span><span class="state"></span></a></li>
+              <li data-slug="summarising"><a href="summarising.html"><span class="no">3</span><span class="name">Counting and summarising</span><span class="state"></span></a></li>
+              <li data-slug="joins" data-paid><a href="joins.html"><span class="no">4</span><span class="name">Joining tables</span><span class="state">Locked</span></a></li>
+              <li data-slug="creating-tables" data-paid><a href="creating-tables.html"><span class="no">5</span><span class="name">Creating tables</span><span class="state">Locked</span></a></li>
+              <li data-slug="changing-data" data-paid><a href="changing-data.html"><span class="no">6</span><span class="name">Changing data safely</span><span class="state">Locked</span></a></li>
+              <li data-slug="keys-and-constraints" data-paid><a href="keys-and-constraints.html"><span class="no">7</span><span class="name">Keys and rules</span><span class="state">Locked</span></a></li>
+              <li data-slug="designing-a-database" data-paid><a href="designing-a-database.html"><span class="no">8</span><span class="name">Designing a database</span><span class="state">Locked</span></a></li>
+              <li data-slug="subqueries-and-cte" data-paid><a href="subqueries-and-cte.html"><span class="no">9</span><span class="name">Queries inside queries</span><span class="state">Locked</span></a></li>
+              <li data-slug="window-functions" data-paid><a href="window-functions.html"><span class="no">10</span><span class="name">Window functions</span><span class="state">Locked</span></a></li>
+              <li data-slug="transactions" data-paid><a href="transactions.html"><span class="no">11</span><span class="name">Transactions</span><span class="state">Locked</span></a></li>
+              <li data-slug="indexes-and-speed" data-paid><a href="indexes-and-speed.html"><span class="no">12</span><span class="name">Indexes and speed</span><span class="state">Locked</span></a></li>
+              <li data-slug="views-functions-triggers" data-paid><a href="views-functions-triggers.html"><span class="no">13</span><span class="name">Views, functions and triggers</span><span class="state">Locked</span></a></li>
+              <li data-slug="databases-in-applications" data-paid><a href="databases-in-applications.html"><span class="no">14</span><span class="name">Databases in applications</span><span class="state">Locked</span></a></li>
+              <li data-slug="mariadb" data-paid><a href="mariadb.html"><span class="no">15</span><span class="name">MariaDB</span><span class="state">Locked</span></a></li>
+              <li data-slug="postgresql" data-paid><a href="postgresql.html"><span class="no">16</span><span class="name">PostgreSQL</span><span class="state">Locked</span></a></li>
+              <li data-slug="beyond-one-server" data-paid><a href="beyond-one-server.html"><span class="no">17</span><span class="name">Beyond one server and beyond tables</span><span class="state">Locked</span></a></li>
+            </ol>
+          </details>
+        </nav>
+        <article>
+          <p class="crumb"><a href="index.html">Learn Databases with Lumitum</a>, episode 1</p>
+          <h1>Asking a database your first questions</h1>
+          <p class="lead">Meet the tea shop, and get data out of it with SELECT.</p>
+
+          <div id="episode">
+            <h2 id="what-a-database-is-for">What a database is for</h2>
+            <p>A spreadsheet is fine for one person and a few hundred rows. An application needs more: many people read and write at the same time, nothing may be lost when the power fails, and an answer must arrive in milliseconds even with millions of rows. That is the work of a <strong>database management system</strong>, usually just called a database.</p>
+            <p>This course is about <strong>relational</strong> databases. They keep data in tables with columns and rows, and you talk to them in <strong>SQL</strong>. Nearly every website, bank and booking system is built on one. SQL has been around since the 1970s, and what you learn here works, with small differences, in PostgreSQL, MariaDB, MySQL, SQLite, SQL Server and Oracle.</p>
+
+            <h2 id="the-tea-shop">The tea shop</h2>
+            <p>In this course you use a real PostgreSQL that runs inside your browser. The first run downloads about 5 MB. It already contains the data of a small shop:</p>
+            <figure class="diagram"><div><svg viewBox="0 0 607 166" width="607" height="166" style="min-width:456px" role="img" aria-label="The tables of the tea shop and how they belong together"><defs><marker id="d34a" viewBox="0 0 14 12" refX="13" refY="6" markerWidth="14" markerHeight="12" orient="auto-start-reverse"><path class="tip" d="M2 1 13 6 2 11z"/></marker><marker id="d34i" viewBox="0 0 14 12" refX="13" refY="6" markerWidth="14" markerHeight="12" orient="auto-start-reverse"><path class="hollow" d="M1 1 13 6 1 11z"/></marker><marker id="d34c" viewBox="0 0 14 12" refX="1" refY="6" markerWidth="14" markerHeight="12" orient="auto"><path class="tip" d="M1 6 7 2 13 6 7 10z"/></marker></defs><path class="line" marker-end="url(#d34a)" d="M163.3 83.0L109.1 83.0"/><path class="line" marker-end="url(#d34a)" d="M334.4 83.0L280.2 83.0"/><path class="line" marker-end="url(#d34a)" d="M451.3 83.0L505.6 83.0"/><rect class="box" x="8.0" y="8.0" width="101.1" height="150" rx="3"/><text x="58.550000000000004" y="31" text-anchor="middle" class="name">customers</text><path class="line thin" d="M8 40.5h101.10000000000001"/><text x="20" y="59" text-anchor="start">id</text><path class="line thin" d="M8 68.5h101.10000000000001"/><text x="20" y="87" text-anchor="start">name</text><text x="20" y="106" text-anchor="start">email</text><text x="20" y="125" text-anchor="start">city</text><text x="20" y="144" text-anchor="start">joined</text><rect class="box" x="163.3" y="17.5" width="116.9" height="131" rx="3"/><text x="221.76999999999998" y="40.5" text-anchor="middle" class="name">orders</text><path class="line thin" d="M163.32 50h116.9"/><text x="175.32" y="68.5" text-anchor="start">id</text><path class="line thin" d="M163.32 78h116.9"/><text x="175.32" y="96.5" text-anchor="start">customer_id</text><text x="175.32" y="115.5" text-anchor="start">ordered_on</text><text x="175.32" y="134.5" text-anchor="start">status</text><rect class="box" x="334.4" y="17.5" width="116.9" height="131" rx="3"/><text x="392.89" y="40.5" text-anchor="middle" class="name">order_items</text><path class="line thin" d="M334.44 50h116.9"/><text x="346.44" y="68.5" text-anchor="start">order_id</text><text x="346.44" y="87.5" text-anchor="start">product_id</text><path class="line thin" d="M334.44 97h116.9"/><text x="346.44" y="115.5" text-anchor="start">quantity</text><text x="346.44" y="134.5" text-anchor="start">unit_price</text><rect class="box" x="505.6" y="8.0" width="93.2" height="150" rx="3"/><text x="552.16" y="31" text-anchor="middle" class="name">products</text><path class="line thin" d="M505.55999999999995 40.5h93.2"/><text x="517.56" y="59" text-anchor="start">id</text><path class="line thin" d="M505.55999999999995 68.5h93.2"/><text x="517.56" y="87" text-anchor="start">name</text><text x="517.56" y="106" text-anchor="start">category</text><text x="517.56" y="125" text-anchor="start">price</text><text x="517.56" y="144" text-anchor="start">stock</text><text x="136.21" y="76" text-anchor="middle" class="note">of</text><text x="307.33" y="76" text-anchor="middle" class="note">in</text><text x="478.44999999999993" y="76" text-anchor="middle" class="note">of</text></svg></div><figcaption>The tables of the tea shop and how they belong together</figcaption></figure>
+            <p>Every run begins with fresh data. So you can change or delete whatever you like, and nothing breaks.</p>
+
+            <h2 id="the-first-query">The first query</h2>
+            <pre class="run" data-lang="sql">
+SELECT * FROM products;</pre>
+            <pre class="output">
+ id |   name    | category  | price | stock
+----+-----------+-----------+-------+-------
+  1 | Green tea | tea       |  4.50 |   120
+  2 | Black tea | tea       |  3.90 |    80
+  3 | White tea | tea       |  8.20 |    15
+  4 | Teapot    | equipment | 29.90 |     6
+  5 | Tea cup   | equipment |  7.50 |    40
+  6 | Strainer  | equipment |  5.00 |     0
+  7 | Honey     | food      |  6.40 |    25
+(7 rows)</pre>
+            <p><code>SELECT</code> says what you want to see, <code>FROM</code> which table it is in. The star stands for all columns, and the semicolon ends the statement. PostgreSQL shows the number of rows at the end.</p>
+            <p>SQL does not care about upper and lower case in its own words. Writing them in capitals is a custom that makes queries easier to read.</p>
+
+            <h2 id="choosing-columns">Choosing columns</h2>
+            <p>Usually you need only a few columns. Name them, separated by commas:</p>
+            <pre class="run" data-lang="sql">
+SELECT name, price FROM products;</pre>
+            <pre class="output">
+   name    | price
+-----------+-------
+ Green tea |  4.50
+ Black tea |  3.90
+ White tea |  8.20
+ Teapot    | 29.90
+ Tea cup   |  7.50
+ Strainer  |  5.00
+ Honey     |  6.40
+(7 rows)</pre>
+            <p>In an application you should always name the columns. The star brings along everything, including the large column that somebody adds next year.</p>
+            <section class="exercise" data-lang="sql">
+              <h3>Exercise: Who are our customers?</h3>
+              <p>Show the name and the city of all customers, in this order.</p>
+              <pre class="starter">
+SELECT * FROM customers;</pre>
+              <pre class="expect">
+  name   |  city
+---------+--------
+ Ada     | Turku
+ Grace   | Oslo
+ Linus   | Turku
+ Edsger  | NULL
+ Barbara | Bergen
+(5 rows)</pre>
+              <p class="hint">Replace the star with two column names, separated by a comma.</p>
+              <pre class="solution">
+SELECT name, city FROM customers;</pre>
+            </section>
+            <p>Edsger's city is <code>NULL</code>. That means: we do not know it. You will meet <code>NULL</code> again in the next episode.</p>
+
+            <h2 id="calculating">Calculating</h2>
+            <p>A column in the result does not have to exist in the table. You can calculate it:</p>
+            <pre class="run" data-lang="sql">
+SELECT name, price, stock, price * stock AS stock_value
+FROM products;</pre>
+            <pre class="output">
+   name    | price | stock | stock_value
+-----------+-------+-------+-------------
+ Green tea |  4.50 |   120 |      540.00
+ Black tea |  3.90 |    80 |      312.00
+ White tea |  8.20 |    15 |      123.00
+ Teapot    | 29.90 |     6 |      179.40
+ Tea cup   |  7.50 |    40 |      300.00
+ Strainer  |  5.00 |     0 |        0.00
+ Honey     |  6.40 |    25 |      160.00
+(7 rows)</pre>
+            <p><code>AS</code> gives the calculated column a name. Without it, PostgreSQL would write <code>?column?</code>.</p>
+            <p>Text is joined with <code>||</code>, and there are many ready-made functions:</p>
+            <pre class="run" data-lang="sql">
+SELECT upper(name) AS shout, length(name) AS letters, name || ' &lt;' || email || '&gt;' AS address
+FROM customers;</pre>
+            <pre class="output">
+  shout  | letters |            address
+---------+---------+-------------------------------
+ ADA     |       3 | Ada &lt;ada@example.com&gt;
+ GRACE   |       5 | Grace &lt;grace@example.com&gt;
+ LINUS   |       5 | Linus &lt;linus@example.com&gt;
+ EDSGER  |       6 | Edsger &lt;edsger@example.com&gt;
+ BARBARA |       7 | Barbara &lt;barbara@example.com&gt;
+(5 rows)</pre>
+            <p>(In MariaDB you write <code>concat(name, ' &lt;', email, '&gt;')</code>. That works in PostgreSQL too.)</p>
+            <section class="exercise" data-lang="sql">
+              <h3>Exercise: Prices with tax</h3>
+              <p>Show the <code>name</code> of each product and a column <code>with_tax</code>: the price multiplied by 1.25, rounded to two decimal places with <code>round(value, 2)</code>.</p>
+              <pre class="starter">
+SELECT name, price FROM products;</pre>
+              <pre class="expect">
+   name    | with_tax
+-----------+----------
+ Green tea |     5.63
+ Black tea |     4.88
+ White tea |    10.25
+ Teapot    |    37.38
+ Tea cup   |     9.38
+ Strainer  |     6.25
+ Honey     |     8.00
+(7 rows)</pre>
+              <p class="require" data-pattern="AS\s+with_tax">Give the column its name with AS.</p>
+              <p class="hint"><code>round(price * 1.25, 2) AS with_tax</code></p>
+              <pre class="solution">
+SELECT name, round(price * 1.25, 2) AS with_tax FROM products;</pre>
+            </section>
+
+            <h2 id="each-value-once">Each value once</h2>
+            <pre class="run" data-lang="sql">
+SELECT DISTINCT category FROM products ORDER BY category;</pre>
+            <pre class="output">
+ category
+-----------
+ equipment
+ food
+ tea
+(3 rows)</pre>
+            <p><code>DISTINCT</code> removes duplicate rows from the result. <code>ORDER BY</code> sorts, more about that in the next episode.</p>
+
+            <h2 id="you-describe-the-database-decides">You describe, the database decides</h2>
+            <p>Look at the queries again. None of them says <em>how</em> to find the data: no loop, no file, no position. SQL is a <strong>declarative</strong> language. You describe the result, and the database works out the best way to it. That is why the same query still works when the table grows a thousandfold or gets an index.</p>
+            <p>It also means that a result without <code>ORDER BY</code> has <strong>no guaranteed order</strong>. It often looks sorted, until one day it is not.</p>
+            <section class="quiz">
+              <h3>Check yourself</h3>
+              <p>An application shows <code>SELECT name FROM products;</code> and expects the products in the order in which they were created. What do you think?</p>
+              <ul>
+                <li>That works, tables keep the order <small>They often seem to. But after changes or with an index, the rows may come in a different order.</small></li>
+                <li data-right>It needs an <code>ORDER BY</code>, otherwise the order is not promised <small>Right. If the order matters, say so in the query.</small></li>
+                <li>It needs a <code>DISTINCT</code> <small>That removes duplicates and says nothing about the order.</small></li>
+              </ul>
+            </section>
+
+            <h2 id="when-something-is-wrong">When something is wrong</h2>
+            <pre class="run" data-lang="sql" data-fails>
+SELECT nmae FROM products;</pre>
+            <pre class="output">
+ERROR:  column "nmae" does not exist
+HINT:  Perhaps you meant to reference the column "products.name".</pre>
+            <p>Read error messages from the start. This one names the column that does not exist and even suggests the right one.</p>
+
+            <h2 id="recap">Recap</h2>
+            <ul>
+              <li><code>SELECT columns FROM table;</code> is the basis of every query.</li>
+              <li>Name columns instead of using the star in applications.</li>
+              <li><code>AS</code> names calculated columns, <code>DISTINCT</code> removes duplicates.</li>
+              <li>Without <code>ORDER BY</code> there is no guaranteed order.</li>
+            </ul>
+          </div>
+
+          <nav class="pager" aria-label="Episode navigation">
+            <span></span>
+            <a class="button" data-finish href="filtering-and-sorting.html">Finish and continue: Filtering and sorting</a>
+          </nav>
+        </article>
+      </div>
+    </main>
+
+    <footer id="page-footer" class="bottom">
+      <div class="wrap">
+        <ul>
+          <li><a href="https://www.lumitum.com">Lumitum Oy</a> © <span id="footer-year">2027</span></li>
+          <li>Business ID: 3126163-3</li>
+        </ul>
+        <p>Progress is stored only in this browser. No account, no tracking.</p>
+      </div>
+    </footer>
+  </body>
+</html>

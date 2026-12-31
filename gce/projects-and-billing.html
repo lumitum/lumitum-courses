@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="description" content="Set up your workspace and a budget alert before anything can cost money." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Lumitum Oy" />
+    <meta name="theme-color" content="#06111f" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:title" content="Projects, billing and the command line · Learn Google Compute Engine with Lumitum" />
+    <meta property="og:description" content="Set up your workspace and a budget alert before anything can cost money." />
+    <title>Projects, billing and the command line · Learn Google Compute Engine with Lumitum</title>
+    <link rel="canonical" href="https://www.lumitum.com/lumitum-courses/gce/projects-and-billing.html" />
+    <link rel="icon" href="../.assets/favicon.ico" sizes="any" />
+    <link rel="icon" href="../.assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../.assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../.assets/main.css?v=1" type="text/css" />
+    <script src="../.assets/main.js?v=1" type="module"></script>
+  </head>
+  <body class="bg-grid" data-root="../" data-course="gce" data-tone="gce" data-episode="projects-and-billing">
+    <a class="skip" href="#page-content">Skip to content</a>
+
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="../index.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12234a"/><stop offset="1" stop-color="#050b16"/></linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="#93c5fd" stroke-opacity="0.25" stroke-width="1.5"/>
+  <path transform="translate(32 33) scale(0.046) translate(-626 -604)" fill="#ffffff" fill-rule="evenodd" d="M 606.500 220.649 C 604.850 220.842, 599.225 221.478, 594 222.062 C 542.631 227.812, 490.741 249.736, 449 283.325 C 431.085 297.741, 410.154 320.117, 396.010 339.973 C 370.534 375.738, 352.786 421.145, 347.925 463 C 347.254 468.775, 346.320 473.998, 345.849 474.607 C 345.378 475.215, 341.282 476.017, 336.747 476.388 C 317.159 477.992, 290.554 483.850, 272.475 490.540 C 226.100 507.701, 185.156 538.430, 155.182 578.571 C 125.150 618.790, 108.359 661.315, 102.959 710.830 C 101.047 728.358, 102.188 760.880, 105.350 779 C 117.784 850.249, 159.895 912.889, 221 951.031 C 244.037 965.410, 274.818 977.565, 301.980 983.009 C 322.122 987.046, 338.244 988.209, 368.500 987.811 C 399.145 987.407, 401.823 986.761, 412.017 977.324 C 436.258 954.881, 426.459 914.865, 394.650 906.395 C 391.011 905.426, 382.812 905.020, 366.711 905.012 C 354.176 905.005, 339.551 904.526, 334.211 903.946 C 261.442 896.050, 203.990 843.867, 188.006 771.150 C 178.187 726.482, 188.167 676.618, 214.881 636.870 C 248.002 587.587, 303.102 558.145, 362.500 557.990 C 380.015 557.945, 389.391 556.511, 397.569 552.628 C 409.865 546.788, 417.678 537.983, 421.977 525.117 C 423.644 520.132, 424.311 514.658, 425.028 500.117 C 426.674 466.703, 432.337 444.110, 446.004 416.432 C 478.063 351.510, 541.726 308.848, 613.698 304.058 C 662.370 300.818, 709.459 315.310, 749.500 345.851 C 758.497 352.714, 777.410 371.441, 784.491 380.500 C 812.566 416.412, 828 460.075, 828 503.587 C 828 510.264, 828.456 518.151, 829.014 521.114 C 831.996 536.955, 845.401 551.271, 861.350 555.647 C 864.491 556.509, 875.667 557.413, 890 557.966 C 919.670 559.110, 930.078 560.848, 950.586 568.087 C 977.220 577.487, 998.810 591.636, 1019.732 613.399 C 1045.903 640.622, 1061.872 673.675, 1067.609 712.500 C 1069.848 727.649, 1069.128 753.398, 1066.057 768 C 1053.698 826.759, 1015.005 873.391, 960.771 894.886 C 950.623 898.908, 940.420 901.628, 927 903.888 C 904.088 907.747, 894.624 913.898, 887.188 929.765 C 884.781 934.900, 884.500 936.651, 884.500 946.500 C 884.500 956.775, 884.708 957.940, 887.665 964.180 C 891.901 973.121, 897.767 979.269, 905.864 983.250 C 912.229 986.380, 912.914 986.498, 924.486 986.458 C 966.589 986.310, 1024.890 961.794, 1064.894 927.414 C 1093.587 902.755, 1119.133 866.997, 1132.859 832.280 C 1146.138 798.692, 1151 772.883, 1151 735.976 C 1151 695.389, 1143.812 662.318, 1127.206 626.500 C 1096.664 560.622, 1041.405 510.580, 974.380 488.102 C 957.861 482.562, 935.604 477.763, 918.670 476.089 C 912.713 475.500, 907.471 474.791, 907.022 474.513 C 906.572 474.235, 905.894 470.744, 905.516 466.754 C 904.350 454.452, 899.141 429.701, 894.893 416.282 C 873.438 348.496, 827.366 291.987, 764.346 256.163 C 723.061 232.694, 672.881 219.698, 625.293 220.150 C 616.607 220.232, 608.150 220.457, 606.500 220.649 M 526.398 519.889 C 509.704 524.669, 496.093 539.341, 493.005 555.886 C 492.354 559.378, 492 629.385, 492 754.926 C 492 925.684, 492.181 949.276, 493.533 954.465 C 497.034 967.905, 505.565 978.215, 518.448 984.576 L 526.395 988.500 665.883 988.767 C 791.218 989.007, 805.935 988.872, 810.935 987.436 C 826.624 982.929, 839.288 968.042, 842.277 950.594 C 845.272 933.111, 836.171 913.480, 820.786 904.235 C 810.320 897.945, 812.110 898.037, 699 898.014 C 599.182 897.993, 596.416 897.942, 593.304 896.044 C 591.547 894.972, 589.297 892.856, 588.304 891.342 C 586.588 888.724, 586.475 880.372, 586 721.044 L 585.500 553.500 583.334 548.219 C 578.298 535.938, 570.891 527.932, 559.643 522.611 C 549.200 517.670, 537.496 516.712, 526.398 519.889"/>
+</svg><span>Lumitum</span></a>
+        <nav aria-label="Main">
+          <a href="../index.html#courses">Courses</a>
+          <button type="button" data-unlock>Enter licence key</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="page-content">
+      <div class="wrap lesson">
+        <nav class="toc" aria-label="Episodes">
+          <details>
+            <summary>Compute Engine: episode 1 of 17</summary>
+            <ol class="episodes">
+              <li data-slug="projects-and-billing"><a href="projects-and-billing.html" aria-current="page"><span class="no">1</span><span class="name">Projects, billing and the command line</span><span class="state"></span></a></li>
+              <li data-slug="identity-and-access"><a href="identity-and-access.html"><span class="no">2</span><span class="name">Who may do what</span><span class="state"></span></a></li>
+              <li data-slug="your-first-machine"><a href="your-first-machine.html"><span class="no">3</span><span class="name">Your first virtual machine</span><span class="state"></span></a></li>
+              <li data-slug="connecting" data-paid><a href="connecting.html"><span class="no">4</span><span class="name">Connecting safely</span><span class="state">Locked</span></a></li>
+              <li data-slug="networks-and-firewall" data-paid><a href="networks-and-firewall.html"><span class="no">5</span><span class="name">Networks and firewall rules</span><span class="state">Locked</span></a></li>
+              <li data-slug="a-website-on-compute-engine" data-paid><a href="a-website-on-compute-engine.html"><span class="no">6</span><span class="name">A website on Compute Engine</span><span class="state">Locked</span></a></li>
+              <li data-slug="machine-types" data-paid><a href="machine-types.html"><span class="no">7</span><span class="name">The right machine type</span><span class="state">Locked</span></a></li>
+              <li data-slug="life-of-a-machine" data-paid><a href="life-of-a-machine.html"><span class="no">8</span><span class="name">The life of a machine</span><span class="state">Locked</span></a></li>
+              <li data-slug="disks-snapshots-images" data-paid><a href="disks-snapshots-images.html"><span class="no">9</span><span class="name">Disks, snapshots and images</span><span class="state">Locked</span></a></li>
+              <li data-slug="service-accounts-and-secrets" data-paid><a href="service-accounts-and-secrets.html"><span class="no">10</span><span class="name">Machine identity and secrets</span><span class="state">Locked</span></a></li>
+              <li data-slug="cloud-storage" data-paid><a href="cloud-storage.html"><span class="no">11</span><span class="name">Files in Cloud Storage</span><span class="state">Locked</span></a></li>
+              <li data-slug="a-database-on-a-machine" data-paid><a href="a-database-on-a-machine.html"><span class="no">12</span><span class="name">A database on a machine of its own</span><span class="state">Locked</span></a></li>
+              <li data-slug="instance-groups" data-paid><a href="instance-groups.html"><span class="no">13</span><span class="name">Several machines with instance groups</span><span class="state">Locked</span></a></li>
+              <li data-slug="load-balancing" data-paid><a href="load-balancing.html"><span class="no">14</span><span class="name">The load balancer</span><span class="state">Locked</span></a></li>
+              <li data-slug="monitoring-and-logging" data-paid><a href="monitoring-and-logging.html"><span class="no">15</span><span class="name">Monitoring and logging</span><span class="state">Locked</span></a></li>
+              <li data-slug="rescuing-a-machine" data-paid><a href="rescuing-a-machine.html"><span class="no">16</span><span class="name">Rescuing a machine</span><span class="state">Locked</span></a></li>
+              <li data-slug="costs-automation-cleanup" data-paid><a href="costs-automation-cleanup.html"><span class="no">17</span><span class="name">Costs, automation and tidying up</span><span class="state">Locked</span></a></li>
+            </ol>
+          </details>
+        </nav>
+        <article>
+          <p class="crumb"><a href="index.html">Learn Google Compute Engine with Lumitum</a>, episode 1</p>
+          <h1>Projects, billing and the command line</h1>
+          <p class="lead">Set up your workspace and a budget alert before anything can cost money.</p>
+
+          <div id="episode">
+            <h2 id="what-you-rent">What you rent</h2>
+            <p>Google Cloud rents out computers, storage, networks and finished services. You pay for what you use, often by the second. The service at the centre of this course is <strong>Compute Engine</strong> (GCE): virtual machines on which you run whatever you like.</p>
+            <p>You will build this over the course of seventeen episodes:</p>
+            <figure class="diagram"><div><svg viewBox="0 0 701 144" width="701" height="144" style="min-width:526px" role="img" aria-label="What you build in this course"><defs><marker id="d43a" viewBox="0 0 14 12" refX="13" refY="6" markerWidth="14" markerHeight="12" orient="auto-start-reverse"><path class="tip" d="M2 1 13 6 2 11z"/></marker><marker id="d43i" viewBox="0 0 14 12" refX="13" refY="6" markerWidth="14" markerHeight="12" orient="auto-start-reverse"><path class="hollow" d="M1 1 13 6 1 11z"/></marker><marker id="d43c" viewBox="0 0 14 12" refX="1" refY="6" markerWidth="14" markerHeight="12" orient="auto"><path class="tip" d="M1 6 7 2 13 6 7 10z"/></marker></defs><path class="line" marker-end="url(#d43a)" d="M101.2 26.5L147.2 26.5"/><path class="line" marker-end="url(#d43a)" d="M279.9 26.5L325.9 26.5"/><path class="line" marker-end="url(#d43a)" d="M490.2 26.5L536.2 26.5"/><path class="line" marker-end="url(#d43a)" d="M408.0 45.0L408.0 99.0"/><rect class="box" x="8.0" y="8.0" width="93.2" height="37" rx="18.5"/><text x="54.6" y="31" text-anchor="middle" class="name">Visitors</text><rect class="box" x="147.2" y="8.0" width="132.7" height="37" rx="3"/><text x="213.54999999999998" y="31" text-anchor="middle" class="name">Load balancer</text><rect class="box" x="325.9" y="8.0" width="164.3" height="37" rx="3"/><text x="408.04999999999995" y="31" text-anchor="middle" class="name">Group of machines</text><rect class="box" x="536.2" y="8.0" width="156.4" height="37" rx="3"/><text x="614.4000000000001" y="31" text-anchor="middle" class="name">Database machine</text><rect class="box" x="341.7" y="99.0" width="132.7" height="37" rx="3"/><text x="408.04999999999995" y="122" text-anchor="middle" class="name">Cloud Storage</text></svg></div><figcaption>What you build in this course</figcaption></figure>
+            <p>In the first half you work with a single machine. For many applications, that is all they will ever need.</p>
+            <aside class="warning">
+              <strong>This costs money</strong>
+              <p>New customers usually receive a starting credit, but the exercises on your own account can cause costs. Set up the budget in this episode <strong>first</strong>, and delete everything after each session. The last episode shows how. Prices change, so look at the <a href="https://cloud.google.com/products/calculator" target="_blank" rel="noopener">price calculator</a>.</p>
+            </aside>
+
+            <h2 id="projects">Projects</h2>
+            <p>Everything you create belongs to a <strong>project</strong>. It has its own resources, access rights and bill. A project has three labels:</p>
+            <div class="table">
+              <table>
+                <thead>
+                  <tr><th>Label</th><th>Example</th><th>Can be changed?</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Name</td><td>Tea shop test</td><td>yes</td></tr>
+                  <tr><td>ID</td><td><code>teashop-test-4711</code></td><td>no, unique in the whole world</td></tr>
+                  <tr><td>Number</td><td><code>837465920183</code></td><td>no, given by Google</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Use a separate project for each application and for each environment, for example one for testing and one for production. Then a mistake in the test cannot touch production. And a project that is no longer needed can be deleted with everything in it.</p>
+            <section class="quiz">
+              <h3>Check yourself</h3>
+              <p>You have finished practising and want to be sure that nothing causes costs any more. What is the safest way?</p>
+              <ul>
+                <li>Stop all virtual machines <small>Their disks, reserved addresses and databases continue to cost money.</small></li>
+                <li data-right>Delete the project <small>Right. Everything in it is shut down and finally deleted after a waiting period of about 30 days. That is why you practise in a project of its own.</small></li>
+                <li>Sign out of the console <small>The resources keep running without you.</small></li>
+              </ul>
+            </section>
+
+            <h2 id="console-and-command-line">Console and command line</h2>
+            <p>There are two ways to work:</p>
+            <ul>
+              <li>the <strong>console</strong>, the website <a href="https://console.cloud.google.com" target="_blank" rel="noopener">console.cloud.google.com</a>, good for looking around</li>
+              <li><strong>gcloud</strong>, the command line tool, good for everything you want to repeat, write down or automate</li>
+            </ul>
+            <p>This course uses <code>gcloud</code>. The console is redesigned every few months, the commands remain. You can install it from the <a href="https://cloud.google.com/sdk/docs/install" target="_blank" rel="noopener">official guide</a>, or use <strong>Cloud Shell</strong>: a button in the console opens a terminal in the browser in which everything is ready.</p>
+            <pre data-lang="bash">
+gcloud auth login
+gcloud projects create teashop-test-4711 --name="Tea shop test"
+gcloud config set project teashop-test-4711</pre>
+            <p>The structure is always the same: <code>gcloud</code>, then the service, then the kind of resource, then the action. For example <code>gcloud compute instances list</code>. If you do not know what to do next, add <code>--help</code>.</p>
+            <section class="command">
+              <h3>Type the command: Choose the project</h3>
+              <p>Make <code>blog-prod-99</code> the project for all the following commands.</p>
+              <p class="answer"><code>gcloud config set project blog-prod-99</code></p>
+              <p class="pattern"><code>gcloud config set (core/)?project blog-prod-99</code></p>
+              <pre class="result">
+Updated property [core/project].</pre>
+              <p class="hint">The settings are in <code>gcloud config</code>.</p>
+            </section>
+            <p>If you change between projects often, create named configurations with <code>gcloud config configurations create</code>. Before every risky command, check with <code>gcloud config list</code> where you are.</p>
+
+            <h2 id="region-and-zone">Region and zone</h2>
+            <p>Google's data centres are divided into <strong>regions</strong>, such as <code>europe-north1</code> in Finland, and these into <strong>zones</strong>, such as <code>europe-north1-a</code>. Zones are independent of each other: if one fails, the others continue.</p>
+            <p>Choose the region by three questions:</p>
+            <ol>
+              <li>Where are your visitors? Short distances make a site faster.</li>
+              <li>Where may the data be? With personal data of people in the EU, a region in the EU makes things easier.</li>
+              <li>What does it cost? Prices differ between regions.</li>
+            </ol>
+            <pre data-lang="bash">
+gcloud config set compute/region europe-north1
+gcloud config set compute/zone europe-north1-a</pre>
+            <p>With these defaults you do not have to give the zone each time.</p>
+
+            <h2 id="billing-and-a-budget">Billing and a budget</h2>
+            <p>A project must be connected with a <strong>billing account</strong>:</p>
+            <pre data-lang="bash">
+gcloud billing accounts list
+gcloud billing projects link teashop-test-4711 --billing-account=0X0X0X-0X0X0X-0X0X0X</pre>
+            <p>Then the budget:</p>
+            <pre data-lang="bash">
+gcloud services enable billingbudgets.googleapis.com
+gcloud billing budgets create \
+  --billing-account=0X0X0X-0X0X0X-0X0X0X \
+  --display-name="Practice" \
+  --budget-amount=20EUR \
+  --threshold-rule=percent=0.5 \
+  --threshold-rule=percent=0.9 \
+  --threshold-rule=percent=1.0</pre>
+            <p>The currency must be that of the billing account.</p>
+            <section class="quiz">
+              <h3>Check yourself</h3>
+              <p>The budget is 20 euros. What happens when it is reached?</p>
+              <ul>
+                <li>Google switches everything off <small>That would be dangerous for a production site. It does not happen by itself.</small></li>
+                <li data-right>You receive an email, and everything continues to run <small>Right. A budget is an alarm and not a limit. Costs also appear with a delay of several hours.</small></li>
+                <li>Further use is free <small>Unfortunately not.</small></li>
+              </ul>
+            </section>
+
+            <h2 id="switching-on-services">Switching on services</h2>
+            <p>Each service has an interface (API) that you enable once per project:</p>
+            <pre data-lang="bash">
+gcloud services enable compute.googleapis.com
+gcloud services list --enabled</pre>
+            <p>If a command reports <code>API … has not been used in project … before or it is disabled</code>, this is what is missing.</p>
+            <section class="fill">
+              <h3>Fill the gaps: A new project</h3>
+              <p>Complete the commands for the blog's test environment.</p>
+              <pre class="gaps" data-lang="bash">
+gcloud <mark>projects</mark> create blog-test-99
+gcloud <mark>config</mark> set project blog-test-99
+gcloud <mark>services</mark> enable compute.googleapis.com</pre>
+            </section>
+
+            <h2 id="recap">Recap</h2>
+            <ul>
+              <li>Everything belongs to a project. One for each application and environment.</li>
+              <li>A budget warns but does not stop anything.</li>
+              <li>Regions are places, zones are independent parts of them.</li>
+              <li><code>gcloud</code>, service, resource, action.</li>
+            </ul>
+          </div>
+
+          <nav class="pager" aria-label="Episode navigation">
+            <span></span>
+            <a class="button" data-finish href="identity-and-access.html">Finish and continue: Who may do what</a>
+          </nav>
+        </article>
+      </div>
+    </main>
+
+    <footer id="page-footer" class="bottom">
+      <div class="wrap">
+        <ul>
+          <li><a href="https://www.lumitum.com">Lumitum Oy</a> © <span id="footer-year">2027</span></li>
+          <li>Business ID: 3126163-3</li>
+        </ul>
+        <p>Progress is stored only in this browser. No account, no tracking.</p>
+      </div>
+    </footer>
+  </body>
+</html>

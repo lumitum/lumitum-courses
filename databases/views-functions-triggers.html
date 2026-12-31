@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="description" content="Give queries a name and let the database do small tasks itself." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Lumitum Oy" />
+    <meta name="theme-color" content="#06111f" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:title" content="Views, functions and triggers · Learn Databases with Lumitum" />
+    <meta property="og:description" content="Give queries a name and let the database do small tasks itself." />
+    <title>Views, functions and triggers · Learn Databases with Lumitum</title>
+    <link rel="canonical" href="https://www.lumitum.com/lumitum-courses/databases/views-functions-triggers.html" />
+    <link rel="icon" href="../.assets/favicon.ico" sizes="any" />
+    <link rel="icon" href="../.assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../.assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../.assets/main.css?v=1" type="text/css" />
+    <script src="../.assets/main.js?v=1" type="module"></script>
+  </head>
+  <body class="bg-grid" data-root="../" data-course="databases" data-tone="databases" data-episode="views-functions-triggers">
+    <a class="skip" href="#page-content">Skip to content</a>
+
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="../index.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12234a"/><stop offset="1" stop-color="#050b16"/></linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="#93c5fd" stroke-opacity="0.25" stroke-width="1.5"/>
+  <path transform="translate(32 33) scale(0.046) translate(-626 -604)" fill="#ffffff" fill-rule="evenodd" d="M 606.500 220.649 C 604.850 220.842, 599.225 221.478, 594 222.062 C 542.631 227.812, 490.741 249.736, 449 283.325 C 431.085 297.741, 410.154 320.117, 396.010 339.973 C 370.534 375.738, 352.786 421.145, 347.925 463 C 347.254 468.775, 346.320 473.998, 345.849 474.607 C 345.378 475.215, 341.282 476.017, 336.747 476.388 C 317.159 477.992, 290.554 483.850, 272.475 490.540 C 226.100 507.701, 185.156 538.430, 155.182 578.571 C 125.150 618.790, 108.359 661.315, 102.959 710.830 C 101.047 728.358, 102.188 760.880, 105.350 779 C 117.784 850.249, 159.895 912.889, 221 951.031 C 244.037 965.410, 274.818 977.565, 301.980 983.009 C 322.122 987.046, 338.244 988.209, 368.500 987.811 C 399.145 987.407, 401.823 986.761, 412.017 977.324 C 436.258 954.881, 426.459 914.865, 394.650 906.395 C 391.011 905.426, 382.812 905.020, 366.711 905.012 C 354.176 905.005, 339.551 904.526, 334.211 903.946 C 261.442 896.050, 203.990 843.867, 188.006 771.150 C 178.187 726.482, 188.167 676.618, 214.881 636.870 C 248.002 587.587, 303.102 558.145, 362.500 557.990 C 380.015 557.945, 389.391 556.511, 397.569 552.628 C 409.865 546.788, 417.678 537.983, 421.977 525.117 C 423.644 520.132, 424.311 514.658, 425.028 500.117 C 426.674 466.703, 432.337 444.110, 446.004 416.432 C 478.063 351.510, 541.726 308.848, 613.698 304.058 C 662.370 300.818, 709.459 315.310, 749.500 345.851 C 758.497 352.714, 777.410 371.441, 784.491 380.500 C 812.566 416.412, 828 460.075, 828 503.587 C 828 510.264, 828.456 518.151, 829.014 521.114 C 831.996 536.955, 845.401 551.271, 861.350 555.647 C 864.491 556.509, 875.667 557.413, 890 557.966 C 919.670 559.110, 930.078 560.848, 950.586 568.087 C 977.220 577.487, 998.810 591.636, 1019.732 613.399 C 1045.903 640.622, 1061.872 673.675, 1067.609 712.500 C 1069.848 727.649, 1069.128 753.398, 1066.057 768 C 1053.698 826.759, 1015.005 873.391, 960.771 894.886 C 950.623 898.908, 940.420 901.628, 927 903.888 C 904.088 907.747, 894.624 913.898, 887.188 929.765 C 884.781 934.900, 884.500 936.651, 884.500 946.500 C 884.500 956.775, 884.708 957.940, 887.665 964.180 C 891.901 973.121, 897.767 979.269, 905.864 983.250 C 912.229 986.380, 912.914 986.498, 924.486 986.458 C 966.589 986.310, 1024.890 961.794, 1064.894 927.414 C 1093.587 902.755, 1119.133 866.997, 1132.859 832.280 C 1146.138 798.692, 1151 772.883, 1151 735.976 C 1151 695.389, 1143.812 662.318, 1127.206 626.500 C 1096.664 560.622, 1041.405 510.580, 974.380 488.102 C 957.861 482.562, 935.604 477.763, 918.670 476.089 C 912.713 475.500, 907.471 474.791, 907.022 474.513 C 906.572 474.235, 905.894 470.744, 905.516 466.754 C 904.350 454.452, 899.141 429.701, 894.893 416.282 C 873.438 348.496, 827.366 291.987, 764.346 256.163 C 723.061 232.694, 672.881 219.698, 625.293 220.150 C 616.607 220.232, 608.150 220.457, 606.500 220.649 M 526.398 519.889 C 509.704 524.669, 496.093 539.341, 493.005 555.886 C 492.354 559.378, 492 629.385, 492 754.926 C 492 925.684, 492.181 949.276, 493.533 954.465 C 497.034 967.905, 505.565 978.215, 518.448 984.576 L 526.395 988.500 665.883 988.767 C 791.218 989.007, 805.935 988.872, 810.935 987.436 C 826.624 982.929, 839.288 968.042, 842.277 950.594 C 845.272 933.111, 836.171 913.480, 820.786 904.235 C 810.320 897.945, 812.110 898.037, 699 898.014 C 599.182 897.993, 596.416 897.942, 593.304 896.044 C 591.547 894.972, 589.297 892.856, 588.304 891.342 C 586.588 888.724, 586.475 880.372, 586 721.044 L 585.500 553.500 583.334 548.219 C 578.298 535.938, 570.891 527.932, 559.643 522.611 C 549.200 517.670, 537.496 516.712, 526.398 519.889"/>
+</svg><span>Lumitum</span></a>
+        <nav aria-label="Main">
+          <a href="../index.html#courses">Courses</a>
+          <button type="button" data-unlock>Enter licence key</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="page-content">
+      <div class="wrap lesson">
+        <nav class="toc" aria-label="Episodes">
+          <details>
+            <summary>Databases: episode 13 of 17</summary>
+            <ol class="episodes">
+              <li data-slug="first-questions"><a href="first-questions.html"><span class="no">1</span><span class="name">Asking a database your first questions</span><span class="state"></span></a></li>
+              <li data-slug="filtering-and-sorting"><a href="filtering-and-sorting.html"><span class="no">2</span><span class="name">Filtering and sorting</span><span class="state"></span></a></li>
+              <li data-slug="summarising"><a href="summarising.html"><span class="no">3</span><span class="name">Counting and summarising</span><span class="state"></span></a></li>
+              <li data-slug="joins" data-paid><a href="joins.html"><span class="no">4</span><span class="name">Joining tables</span><span class="state">Locked</span></a></li>
+              <li data-slug="creating-tables" data-paid><a href="creating-tables.html"><span class="no">5</span><span class="name">Creating tables</span><span class="state">Locked</span></a></li>
+              <li data-slug="changing-data" data-paid><a href="changing-data.html"><span class="no">6</span><span class="name">Changing data safely</span><span class="state">Locked</span></a></li>
+              <li data-slug="keys-and-constraints" data-paid><a href="keys-and-constraints.html"><span class="no">7</span><span class="name">Keys and rules</span><span class="state">Locked</span></a></li>
+              <li data-slug="designing-a-database" data-paid><a href="designing-a-database.html"><span class="no">8</span><span class="name">Designing a database</span><span class="state">Locked</span></a></li>
+              <li data-slug="subqueries-and-cte" data-paid><a href="subqueries-and-cte.html"><span class="no">9</span><span class="name">Queries inside queries</span><span class="state">Locked</span></a></li>
+              <li data-slug="window-functions" data-paid><a href="window-functions.html"><span class="no">10</span><span class="name">Window functions</span><span class="state">Locked</span></a></li>
+              <li data-slug="transactions" data-paid><a href="transactions.html"><span class="no">11</span><span class="name">Transactions</span><span class="state">Locked</span></a></li>
+              <li data-slug="indexes-and-speed" data-paid><a href="indexes-and-speed.html"><span class="no">12</span><span class="name">Indexes and speed</span><span class="state">Locked</span></a></li>
+              <li data-slug="views-functions-triggers" data-paid><a href="views-functions-triggers.html" aria-current="page"><span class="no">13</span><span class="name">Views, functions and triggers</span><span class="state">Locked</span></a></li>
+              <li data-slug="databases-in-applications" data-paid><a href="databases-in-applications.html"><span class="no">14</span><span class="name">Databases in applications</span><span class="state">Locked</span></a></li>
+              <li data-slug="mariadb" data-paid><a href="mariadb.html"><span class="no">15</span><span class="name">MariaDB</span><span class="state">Locked</span></a></li>
+              <li data-slug="postgresql" data-paid><a href="postgresql.html"><span class="no">16</span><span class="name">PostgreSQL</span><span class="state">Locked</span></a></li>
+              <li data-slug="beyond-one-server" data-paid><a href="beyond-one-server.html"><span class="no">17</span><span class="name">Beyond one server and beyond tables</span><span class="state">Locked</span></a></li>
+            </ol>
+          </details>
+        </nav>
+        <article>
+          <p class="crumb"><a href="index.html">Learn Databases with Lumitum</a>, episode 13</p>
+          <h1>Views, functions and triggers</h1>
+          <p class="lead">Give queries a name and let the database do small tasks itself.</p>
+
+          <div id="episode">
+            <section class="locked" data-locked>
+              <h2>This episode is part of the full course</h2>
+              <p>In this episode:</p>
+              <ul>
+                <li>Views</li>
+                <li>Materialised views</li>
+                <li>Functions</li>
+                <li>Triggers</li>
+                <li>How much logic belongs in the database?</li>
+                <li>Recap</li>
+              </ul>
+              <p data-lock-message role="status"></p>
+              <p class="actions"><span class="button off" data-checkout>Not on sale yet</span><button type="button" class="button quiet" data-unlock>Enter licence key</button></p>
+            </section>
+            <script type="text/plain" id="sealed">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</script>
+          </div>
+
+          <nav class="pager" aria-label="Episode navigation">
+            <a class="button quiet" href="indexes-and-speed.html">Previous</a>
+            <a class="button" data-finish hidden href="databases-in-applications.html">Finish and continue: Databases in applications</a>
+          </nav>
+        </article>
+      </div>
+    </main>
+
+    <footer id="page-footer" class="bottom">
+      <div class="wrap">
+        <ul>
+          <li><a href="https://www.lumitum.com">Lumitum Oy</a> © <span id="footer-year">2027</span></li>
+          <li>Business ID: 3126163-3</li>
+        </ul>
+        <p>Progress is stored only in this browser. No account, no tracking.</p>
+      </div>
+    </footer>
+  </body>
+</html>

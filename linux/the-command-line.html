@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="description" content="Move around the file system, read files and find help without leaving the terminal." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Lumitum Oy" />
+    <meta name="theme-color" content="#06111f" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:title" content="The command line · Learn Linux Server Maintenance with Lumitum" />
+    <meta property="og:description" content="Move around the file system, read files and find help without leaving the terminal." />
+    <title>The command line · Learn Linux Server Maintenance with Lumitum</title>
+    <link rel="canonical" href="https://www.lumitum.com/lumitum-courses/linux/the-command-line.html" />
+    <link rel="icon" href="../.assets/favicon.ico" sizes="any" />
+    <link rel="icon" href="../.assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../.assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../.assets/main.css?v=1" type="text/css" />
+    <script src="../.assets/main.js?v=1" type="module"></script>
+  </head>
+  <body class="bg-grid" data-root="../" data-course="linux" data-tone="linux" data-episode="the-command-line">
+    <a class="skip" href="#page-content">Skip to content</a>
+
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="../index.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12234a"/><stop offset="1" stop-color="#050b16"/></linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="#93c5fd" stroke-opacity="0.25" stroke-width="1.5"/>
+  <path transform="translate(32 33) scale(0.046) translate(-626 -604)" fill="#ffffff" fill-rule="evenodd" d="M 606.500 220.649 C 604.850 220.842, 599.225 221.478, 594 222.062 C 542.631 227.812, 490.741 249.736, 449 283.325 C 431.085 297.741, 410.154 320.117, 396.010 339.973 C 370.534 375.738, 352.786 421.145, 347.925 463 C 347.254 468.775, 346.320 473.998, 345.849 474.607 C 345.378 475.215, 341.282 476.017, 336.747 476.388 C 317.159 477.992, 290.554 483.850, 272.475 490.540 C 226.100 507.701, 185.156 538.430, 155.182 578.571 C 125.150 618.790, 108.359 661.315, 102.959 710.830 C 101.047 728.358, 102.188 760.880, 105.350 779 C 117.784 850.249, 159.895 912.889, 221 951.031 C 244.037 965.410, 274.818 977.565, 301.980 983.009 C 322.122 987.046, 338.244 988.209, 368.500 987.811 C 399.145 987.407, 401.823 986.761, 412.017 977.324 C 436.258 954.881, 426.459 914.865, 394.650 906.395 C 391.011 905.426, 382.812 905.020, 366.711 905.012 C 354.176 905.005, 339.551 904.526, 334.211 903.946 C 261.442 896.050, 203.990 843.867, 188.006 771.150 C 178.187 726.482, 188.167 676.618, 214.881 636.870 C 248.002 587.587, 303.102 558.145, 362.500 557.990 C 380.015 557.945, 389.391 556.511, 397.569 552.628 C 409.865 546.788, 417.678 537.983, 421.977 525.117 C 423.644 520.132, 424.311 514.658, 425.028 500.117 C 426.674 466.703, 432.337 444.110, 446.004 416.432 C 478.063 351.510, 541.726 308.848, 613.698 304.058 C 662.370 300.818, 709.459 315.310, 749.500 345.851 C 758.497 352.714, 777.410 371.441, 784.491 380.500 C 812.566 416.412, 828 460.075, 828 503.587 C 828 510.264, 828.456 518.151, 829.014 521.114 C 831.996 536.955, 845.401 551.271, 861.350 555.647 C 864.491 556.509, 875.667 557.413, 890 557.966 C 919.670 559.110, 930.078 560.848, 950.586 568.087 C 977.220 577.487, 998.810 591.636, 1019.732 613.399 C 1045.903 640.622, 1061.872 673.675, 1067.609 712.500 C 1069.848 727.649, 1069.128 753.398, 1066.057 768 C 1053.698 826.759, 1015.005 873.391, 960.771 894.886 C 950.623 898.908, 940.420 901.628, 927 903.888 C 904.088 907.747, 894.624 913.898, 887.188 929.765 C 884.781 934.900, 884.500 936.651, 884.500 946.500 C 884.500 956.775, 884.708 957.940, 887.665 964.180 C 891.901 973.121, 897.767 979.269, 905.864 983.250 C 912.229 986.380, 912.914 986.498, 924.486 986.458 C 966.589 986.310, 1024.890 961.794, 1064.894 927.414 C 1093.587 902.755, 1119.133 866.997, 1132.859 832.280 C 1146.138 798.692, 1151 772.883, 1151 735.976 C 1151 695.389, 1143.812 662.318, 1127.206 626.500 C 1096.664 560.622, 1041.405 510.580, 974.380 488.102 C 957.861 482.562, 935.604 477.763, 918.670 476.089 C 912.713 475.500, 907.471 474.791, 907.022 474.513 C 906.572 474.235, 905.894 470.744, 905.516 466.754 C 904.350 454.452, 899.141 429.701, 894.893 416.282 C 873.438 348.496, 827.366 291.987, 764.346 256.163 C 723.061 232.694, 672.881 219.698, 625.293 220.150 C 616.607 220.232, 608.150 220.457, 606.500 220.649 M 526.398 519.889 C 509.704 524.669, 496.093 539.341, 493.005 555.886 C 492.354 559.378, 492 629.385, 492 754.926 C 492 925.684, 492.181 949.276, 493.533 954.465 C 497.034 967.905, 505.565 978.215, 518.448 984.576 L 526.395 988.500 665.883 988.767 C 791.218 989.007, 805.935 988.872, 810.935 987.436 C 826.624 982.929, 839.288 968.042, 842.277 950.594 C 845.272 933.111, 836.171 913.480, 820.786 904.235 C 810.320 897.945, 812.110 898.037, 699 898.014 C 599.182 897.993, 596.416 897.942, 593.304 896.044 C 591.547 894.972, 589.297 892.856, 588.304 891.342 C 586.588 888.724, 586.475 880.372, 586 721.044 L 585.500 553.500 583.334 548.219 C 578.298 535.938, 570.891 527.932, 559.643 522.611 C 549.200 517.670, 537.496 516.712, 526.398 519.889"/>
+</svg><span>Lumitum</span></a>
+        <nav aria-label="Main">
+          <a href="../index.html#courses">Courses</a>
+          <button type="button" data-unlock>Enter licence key</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="page-content">
+      <div class="wrap lesson">
+        <nav class="toc" aria-label="Episodes">
+          <details>
+            <summary>Linux servers: episode 1 of 22</summary>
+            <ol class="episodes">
+              <li data-slug="the-command-line"><a href="the-command-line.html" aria-current="page"><span class="no">1</span><span class="name">The command line</span><span class="state"></span></a></li>
+              <li data-slug="text-pipes-and-editing"><a href="text-pipes-and-editing.html"><span class="no">2</span><span class="name">Searching, connecting, editing</span><span class="state"></span></a></li>
+              <li data-slug="users-and-permissions"><a href="users-and-permissions.html"><span class="no">3</span><span class="name">Users and permissions</span><span class="state"></span></a></li>
+              <li data-slug="ssh" data-paid><a href="ssh.html"><span class="no">4</span><span class="name">Secure access with SSH</span><span class="state">Locked</span></a></li>
+              <li data-slug="packages-and-updates" data-paid><a href="packages-and-updates.html"><span class="no">5</span><span class="name">Installing and updating software</span><span class="state">Locked</span></a></li>
+              <li data-slug="services-and-logs" data-paid><a href="services-and-logs.html"><span class="no">6</span><span class="name">Services and logs</span><span class="state">Locked</span></a></li>
+              <li data-slug="disks-and-file-systems" data-paid><a href="disks-and-file-systems.html"><span class="no">7</span><span class="name">Disks and file systems</span><span class="state">Locked</span></a></li>
+              <li data-slug="networking" data-paid><a href="networking.html"><span class="no">8</span><span class="name">Networking</span><span class="state">Locked</span></a></li>
+              <li data-slug="firewall-and-hardening" data-paid><a href="firewall-and-hardening.html"><span class="no">9</span><span class="name">Firewall and hardening</span><span class="state">Locked</span></a></li>
+              <li data-slug="sftp-server" data-paid><a href="sftp-server.html"><span class="no">10</span><span class="name">An SFTP server</span><span class="state">Locked</span></a></li>
+              <li data-slug="file-sharing" data-paid><a href="file-sharing.html"><span class="no">11</span><span class="name">Shared folders with Samba and NFS</span><span class="state">Locked</span></a></li>
+              <li data-slug="dns-and-dhcp" data-paid><a href="dns-and-dhcp.html"><span class="no">12</span><span class="name">DNS and DHCP for your own network</span><span class="state">Locked</span></a></li>
+              <li data-slug="how-the-web-works" data-paid><a href="how-the-web-works.html"><span class="no">13</span><span class="name">How the web works</span><span class="state">Locked</span></a></li>
+              <li data-slug="apache" data-paid><a href="apache.html"><span class="no">14</span><span class="name">Apache</span><span class="state">Locked</span></a></li>
+              <li data-slug="nginx" data-paid><a href="nginx.html"><span class="no">15</span><span class="name">Nginx</span><span class="state">Locked</span></a></li>
+              <li data-slug="https" data-paid><a href="https.html"><span class="no">16</span><span class="name">HTTPS and certificates</span><span class="state">Locked</span></a></li>
+              <li data-slug="email" data-paid><a href="email.html"><span class="no">17</span><span class="name">Email from the server</span><span class="state">Locked</span></a></li>
+              <li data-slug="vpn" data-paid><a href="vpn.html"><span class="no">18</span><span class="name">A VPN with WireGuard</span><span class="state">Locked</span></a></li>
+              <li data-slug="containers" data-paid><a href="containers.html"><span class="no">19</span><span class="name">Containers</span><span class="state">Locked</span></a></li>
+              <li data-slug="scripting-and-automation" data-paid><a href="scripting-and-automation.html"><span class="no">20</span><span class="name">Scripts and automation</span><span class="state">Locked</span></a></li>
+              <li data-slug="backups" data-paid><a href="backups.html"><span class="no">21</span><span class="name">Backups that work</span><span class="state">Locked</span></a></li>
+              <li data-slug="monitoring-and-troubleshooting" data-paid><a href="monitoring-and-troubleshooting.html"><span class="no">22</span><span class="name">Monitoring and troubleshooting</span><span class="state">Locked</span></a></li>
+            </ol>
+          </details>
+        </nav>
+        <article>
+          <p class="crumb"><a href="index.html">Learn Linux Server Maintenance with Lumitum</a>, episode 1</p>
+          <h1>The command line</h1>
+          <p class="lead">Move around the file system, read files and find help without leaving the terminal.</p>
+
+          <div id="episode">
+            <h2 id="why-text">Why text?</h2>
+            <p>A server usually has no screen and no mouse. You work with it through the <strong>shell</strong>, a program that reads commands and runs them. That has advantages: commands can be written down, repeated, sent to a colleague and automated.</p>
+            <p>Most of the servers in the world run Linux. This course uses <strong>Debian</strong> and <strong>Ubuntu</strong>, two closely related distributions that are very common on servers. The ideas apply to all the others, and usually only the names of a few commands and folders differ.</p>
+            <aside class="note">
+              <strong>A machine to practise on</strong>
+              <p>Never practise on a server that others depend on. Install Debian or Ubuntu Server in a virtual machine, for example with VirtualBox, or rent the smallest server of a provider. If you break it, delete it and start again. That is a good exercise too.</p>
+            </aside>
+            <p>In this course you type commands into fields that check your answer. They do not run a real computer. So try each command on your own machine as well.</p>
+
+            <h2 id="the-prompt">The prompt</h2>
+            <pre data-lang="text">
+ada@web1:~$</pre>
+            <p>This line says: the user <code>ada</code> is on the computer <code>web1</code>, in the folder <code>~</code>, which is short for the home folder. The <code>$</code> stands for an ordinary user, and a <code>#</code> for the administrator <code>root</code>. In guides the <code>$</code> is often printed in front of a command. You do not type it.</p>
+            <p>A command has a fixed structure:</p>
+            <pre data-lang="bash">
+ls -l /etc</pre>
+            <p><code>ls</code> is the program, <code>-l</code> an <strong>option</strong> that changes its behaviour, and <code>/etc</code> an <strong>argument</strong>, the thing it works on. The parts are separated by spaces.</p>
+
+            <h2 id="where-am-i">Where am I?</h2>
+            <p>Everything in Linux is in a single tree that begins at <code>/</code>, the root. There are no drive letters.</p>
+            <div class="table">
+              <table>
+                <thead>
+                  <tr><th>Folder</th><th>Content</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>/etc</code></td><td>configuration of the system and the services</td></tr>
+                  <tr><td><code>/srv</code></td><td>data that the server offers, for example shared files</td></tr>
+                  <tr><td><code>/var/www</code></td><td>websites, by custom</td></tr>
+                  <tr><td><code>/var/log</code></td><td>logs</td></tr>
+                  <tr><td><code>/home</code></td><td>the home folders of the users</td></tr>
+                  <tr><td><code>/usr/bin</code></td><td>programs</td></tr>
+                  <tr><td><code>/tmp</code></td><td>temporary files, may be emptied at any time</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Three commands are enough to move around:</p>
+            <pre data-lang="bash">
+pwd              # print working directory: where am I?
+ls               # list: what is here?
+cd /var/log      # change directory: go there</pre>
+            <p>A path that begins with <code>/</code> is <strong>absolute</strong> and means the same everywhere. Any other path is <strong>relative</strong> to the current folder. <code>..</code> is the folder above and <code>.</code> the current one.</p>
+            <section class="command">
+              <h3>Type the command: Go to the configuration</h3>
+              <p>Change to the folder in which Linux keeps its configuration.</p>
+              <p class="answer"><code>cd /etc</code></p>
+              <p class="pattern"><code>cd /etc/?</code></p>
+              <p class="hint"><code>cd</code>, followed by the absolute path from the table.</p>
+            </section>
+            <section class="command">
+              <h3>Type the command: One level up</h3>
+              <p>You are in <code>/var/www/shop</code>. Go to <code>/var/www</code> with a relative path.</p>
+              <p class="answer"><code>cd ..</code></p>
+              <p class="pattern"><code>cd (\.\./?|/var/www/?)</code></p>
+              <p class="hint">Two dots stand for the folder above.</p>
+            </section>
+
+            <h2 id="looking-at-files">Looking at files</h2>
+            <pre data-lang="bash">
+cat /etc/hostname        # print a short file
+less /etc/services       # page through a long one, q quits
+head -n 5 /etc/passwd    # the first 5 lines
+tail -n 5 /etc/passwd    # the last 5 lines
+ls -la                   # all files with details</pre>
+            <p>Files whose name begins with a dot are hidden. <code>ls -a</code> shows them as well.</p>
+            <section class="command">
+              <h3>Type the command: The last lines</h3>
+              <p>Show the last 20 lines of the file <code>/var/log/dpkg.log</code>.</p>
+              <p class="answer"><code>tail -n 20 /var/log/dpkg.log</code></p>
+              <p class="pattern"><code>tail (-n ?20|-20|--lines[= ]20) /var/log/dpkg\.log</code></p>
+              <pre class="result">
+...
+2001-05-04 09:12:44 status installed nginx:amd64</pre>
+              <p class="hint"><code>tail</code> with the option <code>-n</code> and a number.</p>
+            </section>
+
+            <h2 id="creating-copying-deleting">Creating, copying, deleting</h2>
+            <pre data-lang="bash">
+mkdir site               # create a folder
+touch site/index.html    # create an empty file
+cp index.html copy.html  # copy
+cp -r site backup        # copy a folder with its contents
+mv old.html new.html     # rename or move
+rm copy.html             # delete a file
+rm -r backup             # delete a folder with its contents</pre>
+            <aside class="warning">
+              <strong>No recycle bin</strong>
+              <p><code>rm</code> deletes for good and does not ask. Look at the target with <code>ls</code> before you delete it. Be particularly careful with <code>rm -r</code> and with the star: a space in the wrong place, as in <code>rm -r site /*</code>, means something completely different from what you intended.</p>
+            </aside>
+            <section class="quiz">
+              <h3>Check yourself</h3>
+              <p>You are in <code>/home/ada</code> and type <code>rm -r logs</code>. What is deleted?</p>
+              <ul>
+                <li>The folder <code>/logs</code> <small>That would be <code>rm -r /logs</code>, with a slash at the beginning.</small></li>
+                <li data-right>The folder <code>/home/ada/logs</code> <small>Right. A path without a slash at the beginning is relative to the current folder.</small></li>
+                <li>All folders with the name <code>logs</code> <small><code>rm</code> deletes exactly what is named, not everything with that name.</small></li>
+              </ul>
+            </section>
+
+            <h2 id="three-things-that-save-time">Three things that save time</h2>
+            <ul>
+              <li><strong>Tab</strong> completes names. Type <code>cd /va</code>, press Tab, and the shell completes it to <code>/var/</code>. This also prevents typing errors.</li>
+              <li>The <strong>arrow up</strong> key brings back earlier commands, and <strong>Ctrl+R</strong> searches them.</li>
+              <li><strong>Ctrl+C</strong> stops a running program.</li>
+            </ul>
+
+            <h2 id="finding-help">Finding help</h2>
+            <p>You do not have to remember options. Every command brings its own manual:</p>
+            <pre data-lang="bash">
+man ls          # the manual, q quits
+ls --help       # a short overview</pre>
+            <p>In the manual, search with <code>/</code> followed by a word. The ability to look something up quickly is worth more than a hundred memorised options.</p>
+            <section class="fill">
+              <h3>Fill the gaps: A folder for a new site</h3>
+              <p>Complete the commands. They create a folder, copy a page into it and then list the contents with details.</p>
+              <pre class="gaps" data-lang="bash">
+<mark>mkdir</mark> shop
+<mark>cp</mark> index.html shop/
+ls <mark data-also="-la¦-al">-l</mark> shop</pre>
+            </section>
+
+            <h2 id="recap">Recap</h2>
+            <ul>
+              <li>A command consists of a program, options and arguments.</li>
+              <li>Paths with <code>/</code> at the beginning are absolute, all others relative.</li>
+              <li><code>rm</code> deletes for good.</li>
+              <li>Tab, arrow up, Ctrl+C and <code>man</code> are your most important helpers.</li>
+            </ul>
+          </div>
+
+          <nav class="pager" aria-label="Episode navigation">
+            <span></span>
+            <a class="button" data-finish href="text-pipes-and-editing.html">Finish and continue: Searching, connecting, editing</a>
+          </nav>
+        </article>
+      </div>
+    </main>
+
+    <footer id="page-footer" class="bottom">
+      <div class="wrap">
+        <ul>
+          <li><a href="https://www.lumitum.com">Lumitum Oy</a> © <span id="footer-year">2027</span></li>
+          <li>Business ID: 3126163-3</li>
+        </ul>
+        <p>Progress is stored only in this browser. No account, no tracking.</p>
+      </div>
+    </footer>
+  </body>
+</html>

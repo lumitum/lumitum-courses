@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="description" content="Look at what you have changed, write useful messages and leave out what does not belong." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Lumitum Oy" />
+    <meta name="theme-color" content="#06111f" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:title" content="Seeing changes, reading history · Learn Git with Lumitum" />
+    <meta property="og:description" content="Look at what you have changed, write useful messages and leave out what does not belong." />
+    <title>Seeing changes, reading history · Learn Git with Lumitum</title>
+    <link rel="canonical" href="https://www.lumitum.com/lumitum-courses/git/changes-and-history.html" />
+    <link rel="icon" href="../.assets/favicon.ico" sizes="any" />
+    <link rel="icon" href="../.assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../.assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../.assets/main.css?v=1" type="text/css" />
+    <script src="../.assets/main.js?v=1" type="module"></script>
+  </head>
+  <body class="bg-grid" data-root="../" data-course="git" data-tone="git" data-episode="changes-and-history">
+    <a class="skip" href="#page-content">Skip to content</a>
+
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="../index.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12234a"/><stop offset="1" stop-color="#050b16"/></linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="#93c5fd" stroke-opacity="0.25" stroke-width="1.5"/>
+  <path transform="translate(32 33) scale(0.046) translate(-626 -604)" fill="#ffffff" fill-rule="evenodd" d="M 606.500 220.649 C 604.850 220.842, 599.225 221.478, 594 222.062 C 542.631 227.812, 490.741 249.736, 449 283.325 C 431.085 297.741, 410.154 320.117, 396.010 339.973 C 370.534 375.738, 352.786 421.145, 347.925 463 C 347.254 468.775, 346.320 473.998, 345.849 474.607 C 345.378 475.215, 341.282 476.017, 336.747 476.388 C 317.159 477.992, 290.554 483.850, 272.475 490.540 C 226.100 507.701, 185.156 538.430, 155.182 578.571 C 125.150 618.790, 108.359 661.315, 102.959 710.830 C 101.047 728.358, 102.188 760.880, 105.350 779 C 117.784 850.249, 159.895 912.889, 221 951.031 C 244.037 965.410, 274.818 977.565, 301.980 983.009 C 322.122 987.046, 338.244 988.209, 368.500 987.811 C 399.145 987.407, 401.823 986.761, 412.017 977.324 C 436.258 954.881, 426.459 914.865, 394.650 906.395 C 391.011 905.426, 382.812 905.020, 366.711 905.012 C 354.176 905.005, 339.551 904.526, 334.211 903.946 C 261.442 896.050, 203.990 843.867, 188.006 771.150 C 178.187 726.482, 188.167 676.618, 214.881 636.870 C 248.002 587.587, 303.102 558.145, 362.500 557.990 C 380.015 557.945, 389.391 556.511, 397.569 552.628 C 409.865 546.788, 417.678 537.983, 421.977 525.117 C 423.644 520.132, 424.311 514.658, 425.028 500.117 C 426.674 466.703, 432.337 444.110, 446.004 416.432 C 478.063 351.510, 541.726 308.848, 613.698 304.058 C 662.370 300.818, 709.459 315.310, 749.500 345.851 C 758.497 352.714, 777.410 371.441, 784.491 380.500 C 812.566 416.412, 828 460.075, 828 503.587 C 828 510.264, 828.456 518.151, 829.014 521.114 C 831.996 536.955, 845.401 551.271, 861.350 555.647 C 864.491 556.509, 875.667 557.413, 890 557.966 C 919.670 559.110, 930.078 560.848, 950.586 568.087 C 977.220 577.487, 998.810 591.636, 1019.732 613.399 C 1045.903 640.622, 1061.872 673.675, 1067.609 712.500 C 1069.848 727.649, 1069.128 753.398, 1066.057 768 C 1053.698 826.759, 1015.005 873.391, 960.771 894.886 C 950.623 898.908, 940.420 901.628, 927 903.888 C 904.088 907.747, 894.624 913.898, 887.188 929.765 C 884.781 934.900, 884.500 936.651, 884.500 946.500 C 884.500 956.775, 884.708 957.940, 887.665 964.180 C 891.901 973.121, 897.767 979.269, 905.864 983.250 C 912.229 986.380, 912.914 986.498, 924.486 986.458 C 966.589 986.310, 1024.890 961.794, 1064.894 927.414 C 1093.587 902.755, 1119.133 866.997, 1132.859 832.280 C 1146.138 798.692, 1151 772.883, 1151 735.976 C 1151 695.389, 1143.812 662.318, 1127.206 626.500 C 1096.664 560.622, 1041.405 510.580, 974.380 488.102 C 957.861 482.562, 935.604 477.763, 918.670 476.089 C 912.713 475.500, 907.471 474.791, 907.022 474.513 C 906.572 474.235, 905.894 470.744, 905.516 466.754 C 904.350 454.452, 899.141 429.701, 894.893 416.282 C 873.438 348.496, 827.366 291.987, 764.346 256.163 C 723.061 232.694, 672.881 219.698, 625.293 220.150 C 616.607 220.232, 608.150 220.457, 606.500 220.649 M 526.398 519.889 C 509.704 524.669, 496.093 539.341, 493.005 555.886 C 492.354 559.378, 492 629.385, 492 754.926 C 492 925.684, 492.181 949.276, 493.533 954.465 C 497.034 967.905, 505.565 978.215, 518.448 984.576 L 526.395 988.500 665.883 988.767 C 791.218 989.007, 805.935 988.872, 810.935 987.436 C 826.624 982.929, 839.288 968.042, 842.277 950.594 C 845.272 933.111, 836.171 913.480, 820.786 904.235 C 810.320 897.945, 812.110 898.037, 699 898.014 C 599.182 897.993, 596.416 897.942, 593.304 896.044 C 591.547 894.972, 589.297 892.856, 588.304 891.342 C 586.588 888.724, 586.475 880.372, 586 721.044 L 585.500 553.500 583.334 548.219 C 578.298 535.938, 570.891 527.932, 559.643 522.611 C 549.200 517.670, 537.496 516.712, 526.398 519.889"/>
+</svg><span>Lumitum</span></a>
+        <nav aria-label="Main">
+          <a href="../index.html#courses">Courses</a>
+          <button type="button" data-unlock>Enter licence key</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="page-content">
+      <div class="wrap lesson">
+        <nav class="toc" aria-label="Episodes">
+          <details>
+            <summary>Git: episode 2 of 12</summary>
+            <ol class="episodes">
+              <li data-slug="your-first-commit"><a href="your-first-commit.html"><span class="no">1</span><span class="name">Your first commit</span><span class="state"></span></a></li>
+              <li data-slug="changes-and-history"><a href="changes-and-history.html" aria-current="page"><span class="no">2</span><span class="name">Seeing changes, reading history</span><span class="state"></span></a></li>
+              <li data-slug="undoing-things"><a href="undoing-things.html"><span class="no">3</span><span class="name">Undoing things</span><span class="state"></span></a></li>
+              <li data-slug="branches" data-paid><a href="branches.html"><span class="no">4</span><span class="name">Branches</span><span class="state">Locked</span></a></li>
+              <li data-slug="merge-conflicts" data-paid><a href="merge-conflicts.html"><span class="no">5</span><span class="name">Resolving conflicts</span><span class="state">Locked</span></a></li>
+              <li data-slug="remotes" data-paid><a href="remotes.html"><span class="no">6</span><span class="name">Remote repositories</span><span class="state">Locked</span></a></li>
+              <li data-slug="rebase" data-paid><a href="rebase.html"><span class="no">7</span><span class="name">Rebase and a tidy history</span><span class="state">Locked</span></a></li>
+              <li data-slug="tags-and-releases" data-paid><a href="tags-and-releases.html"><span class="no">8</span><span class="name">Tags and versions</span><span class="state">Locked</span></a></li>
+              <li data-slug="github" data-paid><a href="github.html"><span class="no">9</span><span class="name">GitHub</span><span class="state">Locked</span></a></li>
+              <li data-slug="working-together" data-paid><a href="working-together.html"><span class="no">10</span><span class="name">Working in a team</span><span class="state">Locked</span></a></li>
+              <li data-slug="everyday-tools" data-paid><a href="everyday-tools.html"><span class="no">11</span><span class="name">Tools for everyday work</span><span class="state">Locked</span></a></li>
+              <li data-slug="rescue-and-internals" data-paid><a href="rescue-and-internals.html"><span class="no">12</span><span class="name">Rescuing commits and looking inside</span><span class="state">Locked</span></a></li>
+            </ol>
+          </details>
+        </nav>
+        <article>
+          <p class="crumb"><a href="index.html">Learn Git with Lumitum</a>, episode 2</p>
+          <h1>Seeing changes, reading history</h1>
+          <p class="lead">Look at what you have changed, write useful messages and leave out what does not belong.</p>
+
+          <div id="episode">
+            <h2 id="what-have-i-changed">What have I changed?</h2>
+            <pre data-lang="bash">
+git diff</pre>
+            <pre data-lang="diff">
+diff --git a/tea.txt b/tea.txt
+index 3b18e51..a4f9c02 100644
+--- a/tea.txt
++++ b/tea.txt
+@@ -1,2 +1,3 @@
+ Green tea
+-Water: 100 degrees
++Water: 80 degrees
++Time: 2 minutes</pre>
+            <p>Lines with <code>-</code> are gone, lines with <code>+</code> are new, and the others help you to find your way. A changed line appears as a removed one and a new one.</p>
+            <p>There are two questions, and therefore two commands:</p>
+            <div class="table">
+              <table>
+                <thead>
+                  <tr><th>Command</th><th>Compares</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>git diff</code></td><td>working folder with staging area: what have I <strong>not yet</strong> added?</td></tr>
+                  <tr><td><code>git diff --staged</code></td><td>staging area with the last commit: what will be <strong>in the next</strong> commit?</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Make a habit of looking at <code>git diff --staged</code> before every commit. You will find forgotten test lines, typing errors and passwords before they are in the history.</p>
+            <section class="command">
+              <h3>Type the command: Before the commit</h3>
+              <p>Show what is going to be in the next commit.</p>
+              <p class="answer"><code>git diff --staged</code></p>
+              <p class="pattern"><code>git diff (--staged|--cached)</code></p>
+              <p class="hint">The changes are in the staging area.</p>
+            </section>
+            <section class="quiz">
+              <h3>Check yourself</h3>
+              <p>You ran <code>git add .</code>, and now <code>git diff</code> prints nothing. Are your changes lost?</p>
+              <ul>
+                <li data-right>No, they are in the staging area, and <code>git diff --staged</code> shows them <small>Right. Without the option, Git shows only what has not been added yet.</small></li>
+                <li>Yes, <code>git add</code> removed them <small><code>git add</code> never changes your files.</small></li>
+                <li>Yes, but they can be restored from the last commit <small>The last commit does not contain them yet.</small></li>
+              </ul>
+            </section>
+
+            <h2 id="reading-the-history">Reading the history</h2>
+            <pre data-lang="bash">
+git log</pre>
+            <pre data-lang="text">
+commit 8d1e0b7c5a90f1d6e2b34c87a1f0d9e6b5c4a321 (HEAD -&gt; main)
+Author: Ada Lovelace &lt;ada@example.com&gt;
+Date:   Fri May 4 10:12:00 2001 +0300
+
+    Add recipe for coffee</pre>
+            <p>The newest commit comes first. If the list is long, a viewer opens: the space bar pages on, <code>q</code> quits. Useful variants:</p>
+            <pre data-lang="bash">
+git log --oneline           # one line per commit
+git log --oneline -5        # only the last five
+git log -p tea.txt          # all changes to one file, with contents
+git log --stat              # which files were changed?
+git show 8d1e0b7            # one single commit</pre>
+            <section class="command">
+              <h3>Type the command: A short overview</h3>
+              <p>Show the last three commits, one line for each.</p>
+              <p class="answer"><code>git log --oneline -3</code></p>
+              <p class="pattern"><code>git log (--oneline (-n ?3|-3|--max-count=3)|(-n ?3|-3|--max-count=3) --oneline)</code></p>
+              <pre class="result">
+8d1e0b7 Add recipe for coffee
+4f2c9a1 Add recipe for green tea</pre>
+              <p class="hint">Combine <code>--oneline</code> with a number.</p>
+            </section>
+
+            <h2 id="good-messages">Good messages</h2>
+            <p>Whoever reads the history later, usually you, wants to know <strong>why</strong> something was changed. What was changed is visible in the commit itself.</p>
+            <pre data-lang="text">
+Lower the temperature for green tea
+
+Boiling water makes the tea bitter. 80 degrees is recommended
+by most producers.</pre>
+            <ul>
+              <li>The first line is short, about 50 characters, and says what the commit does. In English it is usually written as an instruction: "Add", "Fix", "Remove".</li>
+              <li>Then a blank line, and if necessary an explanation.</li>
+            </ul>
+            <p>Without <code>-m</code>, <code>git commit</code> opens an editor in which you can write several lines. Which editor it is can be set, for example with <code>git config --global core.editor "nano"</code>.</p>
+            <section class="quiz">
+              <h3>Check yourself</h3>
+              <p>Which message helps most in half a year?</p>
+              <ul>
+                <li><code>Changes</code> <small>Every commit contains changes.</small></li>
+                <li><code>Changed line 14 in cart.js</code> <small>The commit shows that by itself. The reason is missing.</small></li>
+                <li data-right><code>Fix wrong total when the cart contains a discount</code> <small>Right. It says what was wrong and in which case.</small></li>
+              </ul>
+            </section>
+
+            <h2 id="the-right-size">The right size</h2>
+            <p>A commit should contain <strong>one</strong> thing: a fix, a function, a change of text. Then it can be understood, checked and, if necessary, undone. "Fix login and change the colours and add a new page" is three commits.</p>
+            <p>If you changed several things in the same file, <code>git add -p</code> asks for each part whether it should be included: <code>y</code> for yes, <code>n</code> for no, <code>s</code> to split it into smaller parts.</p>
+
+            <h2 id="what-does-not-belong-in-git">What does not belong in Git</h2>
+            <p>Some files should never be recorded:</p>
+            <ul>
+              <li><strong>secrets</strong>: passwords, keys, <code>.env</code></li>
+              <li><strong>generated files</strong>: compiled programs, <code>dist/</code></li>
+              <li><strong>installed packages</strong>: <code>node_modules/</code>, <code>vendor/</code></li>
+              <li>files of your editor or operating system</li>
+            </ul>
+            <p>You list them in the file <code>.gitignore</code>:</p>
+            <pre data-lang="text" data-file=".gitignore">
+# secrets
+.env
+
+# packages and generated files
+node_modules/
+dist/
+*.log
+
+# but keep this one
+!important.log</pre>
+            <ul>
+              <li>A name with <code>/</code> at the end means a folder.</li>
+              <li><code>*</code> stands for any characters.</li>
+              <li><code>!</code> makes an exception.</li>
+            </ul>
+            <p>The file <code>.gitignore</code> itself belongs in the repository, so that the rules apply to everyone.</p>
+            <aside class="warning">
+              <strong>Only for new files</strong>
+              <p><code>.gitignore</code> has no effect on files that Git already knows. <code>git rm --cached .env</code> stops recording the file without deleting it from your folder. But it is <strong>still in the history</strong>. If a password was ever in a commit that others could see, change the password.</p>
+            </aside>
+            <section class="fill">
+              <h3>Fill the gaps: What should be ignored?</h3>
+              <p>Complete the file. All files ending in <code>.tmp</code>, the folder <code>build</code> and the file <code>secrets.json</code> are to be left out.</p>
+              <pre class="gaps" data-lang="text">
+<mark>*.tmp</mark>
+<mark data-also="build¦/build/¦/build">build/</mark>
+<mark data-also="/secrets.json">secrets.json</mark></pre>
+            </section>
+
+            <h2 id="recap">Recap</h2>
+            <ul>
+              <li><code>git diff</code> shows what is new, <code>git diff --staged</code> what comes next.</li>
+              <li><code>git log --oneline</code> gives an overview, <code>git show</code> the details.</li>
+              <li>One commit, one thing, with a message that gives the reason.</li>
+              <li>Secrets and generated files belong in <code>.gitignore</code>, from the first commit on.</li>
+            </ul>
+          </div>
+
+          <nav class="pager" aria-label="Episode navigation">
+            <a class="button quiet" href="your-first-commit.html">Previous</a>
+            <a class="button" data-finish href="undoing-things.html">Finish and continue: Undoing things</a>
+          </nav>
+        </article>
+      </div>
+    </main>
+
+    <footer id="page-footer" class="bottom">
+      <div class="wrap">
+        <ul>
+          <li><a href="https://www.lumitum.com">Lumitum Oy</a> © <span id="footer-year">2027</span></li>
+          <li>Business ID: 3126163-3</li>
+        </ul>
+        <p>Progress is stored only in this browser. No account, no tracking.</p>
+      </div>
+    </footer>
+  </body>
+</html>

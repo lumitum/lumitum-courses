@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="description" content="Describe tables in code, so that every copy of the project has the same database." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Lumitum Oy" />
+    <meta name="theme-color" content="#06111f" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:title" content="The database and migrations · Learn Laravel with Lumitum" />
+    <meta property="og:description" content="Describe tables in code, so that every copy of the project has the same database." />
+    <title>The database and migrations · Learn Laravel with Lumitum</title>
+    <link rel="canonical" href="https://www.lumitum.com/lumitum-courses/laravel/migrations.html" />
+    <link rel="icon" href="../.assets/favicon.ico" sizes="any" />
+    <link rel="icon" href="../.assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../.assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../.assets/main.css?v=1" type="text/css" />
+    <script src="../.assets/main.js?v=1" type="module"></script>
+  </head>
+  <body class="bg-grid" data-root="../" data-course="laravel" data-tone="laravel" data-episode="migrations">
+    <a class="skip" href="#page-content">Skip to content</a>
+
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="../index.html"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12234a"/><stop offset="1" stop-color="#050b16"/></linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="#93c5fd" stroke-opacity="0.25" stroke-width="1.5"/>
+  <path transform="translate(32 33) scale(0.046) translate(-626 -604)" fill="#ffffff" fill-rule="evenodd" d="M 606.500 220.649 C 604.850 220.842, 599.225 221.478, 594 222.062 C 542.631 227.812, 490.741 249.736, 449 283.325 C 431.085 297.741, 410.154 320.117, 396.010 339.973 C 370.534 375.738, 352.786 421.145, 347.925 463 C 347.254 468.775, 346.320 473.998, 345.849 474.607 C 345.378 475.215, 341.282 476.017, 336.747 476.388 C 317.159 477.992, 290.554 483.850, 272.475 490.540 C 226.100 507.701, 185.156 538.430, 155.182 578.571 C 125.150 618.790, 108.359 661.315, 102.959 710.830 C 101.047 728.358, 102.188 760.880, 105.350 779 C 117.784 850.249, 159.895 912.889, 221 951.031 C 244.037 965.410, 274.818 977.565, 301.980 983.009 C 322.122 987.046, 338.244 988.209, 368.500 987.811 C 399.145 987.407, 401.823 986.761, 412.017 977.324 C 436.258 954.881, 426.459 914.865, 394.650 906.395 C 391.011 905.426, 382.812 905.020, 366.711 905.012 C 354.176 905.005, 339.551 904.526, 334.211 903.946 C 261.442 896.050, 203.990 843.867, 188.006 771.150 C 178.187 726.482, 188.167 676.618, 214.881 636.870 C 248.002 587.587, 303.102 558.145, 362.500 557.990 C 380.015 557.945, 389.391 556.511, 397.569 552.628 C 409.865 546.788, 417.678 537.983, 421.977 525.117 C 423.644 520.132, 424.311 514.658, 425.028 500.117 C 426.674 466.703, 432.337 444.110, 446.004 416.432 C 478.063 351.510, 541.726 308.848, 613.698 304.058 C 662.370 300.818, 709.459 315.310, 749.500 345.851 C 758.497 352.714, 777.410 371.441, 784.491 380.500 C 812.566 416.412, 828 460.075, 828 503.587 C 828 510.264, 828.456 518.151, 829.014 521.114 C 831.996 536.955, 845.401 551.271, 861.350 555.647 C 864.491 556.509, 875.667 557.413, 890 557.966 C 919.670 559.110, 930.078 560.848, 950.586 568.087 C 977.220 577.487, 998.810 591.636, 1019.732 613.399 C 1045.903 640.622, 1061.872 673.675, 1067.609 712.500 C 1069.848 727.649, 1069.128 753.398, 1066.057 768 C 1053.698 826.759, 1015.005 873.391, 960.771 894.886 C 950.623 898.908, 940.420 901.628, 927 903.888 C 904.088 907.747, 894.624 913.898, 887.188 929.765 C 884.781 934.900, 884.500 936.651, 884.500 946.500 C 884.500 956.775, 884.708 957.940, 887.665 964.180 C 891.901 973.121, 897.767 979.269, 905.864 983.250 C 912.229 986.380, 912.914 986.498, 924.486 986.458 C 966.589 986.310, 1024.890 961.794, 1064.894 927.414 C 1093.587 902.755, 1119.133 866.997, 1132.859 832.280 C 1146.138 798.692, 1151 772.883, 1151 735.976 C 1151 695.389, 1143.812 662.318, 1127.206 626.500 C 1096.664 560.622, 1041.405 510.580, 974.380 488.102 C 957.861 482.562, 935.604 477.763, 918.670 476.089 C 912.713 475.500, 907.471 474.791, 907.022 474.513 C 906.572 474.235, 905.894 470.744, 905.516 466.754 C 904.350 454.452, 899.141 429.701, 894.893 416.282 C 873.438 348.496, 827.366 291.987, 764.346 256.163 C 723.061 232.694, 672.881 219.698, 625.293 220.150 C 616.607 220.232, 608.150 220.457, 606.500 220.649 M 526.398 519.889 C 509.704 524.669, 496.093 539.341, 493.005 555.886 C 492.354 559.378, 492 629.385, 492 754.926 C 492 925.684, 492.181 949.276, 493.533 954.465 C 497.034 967.905, 505.565 978.215, 518.448 984.576 L 526.395 988.500 665.883 988.767 C 791.218 989.007, 805.935 988.872, 810.935 987.436 C 826.624 982.929, 839.288 968.042, 842.277 950.594 C 845.272 933.111, 836.171 913.480, 820.786 904.235 C 810.320 897.945, 812.110 898.037, 699 898.014 C 599.182 897.993, 596.416 897.942, 593.304 896.044 C 591.547 894.972, 589.297 892.856, 588.304 891.342 C 586.588 888.724, 586.475 880.372, 586 721.044 L 585.500 553.500 583.334 548.219 C 578.298 535.938, 570.891 527.932, 559.643 522.611 C 549.200 517.670, 537.496 516.712, 526.398 519.889"/>
+</svg><span>Lumitum</span></a>
+        <nav aria-label="Main">
+          <a href="../index.html#courses">Courses</a>
+          <button type="button" data-unlock>Enter licence key</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="page-content">
+      <div class="wrap lesson">
+        <nav class="toc" aria-label="Episodes">
+          <details>
+            <summary>Laravel: episode 5 of 17</summary>
+            <ol class="episodes">
+              <li data-slug="what-laravel-does"><a href="what-laravel-does.html"><span class="no">1</span><span class="name">What Laravel does for you</span><span class="state"></span></a></li>
+              <li data-slug="routes"><a href="routes.html"><span class="no">2</span><span class="name">Routes and responses</span><span class="state"></span></a></li>
+              <li data-slug="blade-views"><a href="blade-views.html"><span class="no">3</span><span class="name">Pages with Blade</span><span class="state"></span></a></li>
+              <li data-slug="controllers" data-paid><a href="controllers.html"><span class="no">4</span><span class="name">Controllers</span><span class="state">Locked</span></a></li>
+              <li data-slug="migrations" data-paid><a href="migrations.html" aria-current="page"><span class="no">5</span><span class="name">The database and migrations</span><span class="state">Locked</span></a></li>
+              <li data-slug="eloquent-models" data-paid><a href="eloquent-models.html"><span class="no">6</span><span class="name">Eloquent models</span><span class="state">Locked</span></a></li>
+              <li data-slug="forms-and-validation" data-paid><a href="forms-and-validation.html"><span class="no">7</span><span class="name">Forms and validation</span><span class="state">Locked</span></a></li>
+              <li data-slug="relationships" data-paid><a href="relationships.html"><span class="no">8</span><span class="name">Relationships</span><span class="state">Locked</span></a></li>
+              <li data-slug="efficient-queries" data-paid><a href="efficient-queries.html"><span class="no">9</span><span class="name">Queries that stay fast</span><span class="state">Locked</span></a></li>
+              <li data-slug="middleware-and-sessions" data-paid><a href="middleware-and-sessions.html"><span class="no">10</span><span class="name">Middleware and sessions</span><span class="state">Locked</span></a></li>
+              <li data-slug="authentication" data-paid><a href="authentication.html"><span class="no">11</span><span class="name">Accounts and login</span><span class="state">Locked</span></a></li>
+              <li data-slug="authorization" data-paid><a href="authorization.html"><span class="no">12</span><span class="name">Who may do what</span><span class="state">Locked</span></a></li>
+              <li data-slug="service-container" data-paid><a href="service-container.html"><span class="no">13</span><span class="name">The service container</span><span class="state">Locked</span></a></li>
+              <li data-slug="queues-mail-and-schedules" data-paid><a href="queues-mail-and-schedules.html"><span class="no">14</span><span class="name">Queues, mail and scheduled tasks</span><span class="state">Locked</span></a></li>
+              <li data-slug="testing" data-paid><a href="testing.html"><span class="no">15</span><span class="name">Testing</span><span class="state">Locked</span></a></li>
+              <li data-slug="json-api" data-paid><a href="json-api.html"><span class="no">16</span><span class="name">A JSON API</span><span class="state">Locked</span></a></li>
+              <li data-slug="going-live" data-paid><a href="going-live.html"><span class="no">17</span><span class="name">Going live and staying current</span><span class="state">Locked</span></a></li>
+            </ol>
+          </details>
+        </nav>
+        <article>
+          <p class="crumb"><a href="index.html">Learn Laravel with Lumitum</a>, episode 5</p>
+          <h1>The database and migrations</h1>
+          <p class="lead">Describe tables in code, so that every copy of the project has the same database.</p>
+
+          <div id="episode">
+            <section class="locked" data-locked>
+              <h2>This episode is part of the full course</h2>
+              <p>In this episode:</p>
+              <ul>
+                <li>Connecting</li>
+                <li>Tables as code</li>
+                <li>Useful column types</li>
+                <li>Changing a table</li>
+                <li>Starting over</li>
+                <li>Indexes and rules</li>
+                <li>Rebuild it: the migration list</li>
+                <li>Recap</li>
+              </ul>
+              <p data-lock-message role="status"></p>
+              <p class="actions"><span class="button off" data-checkout>Not on sale yet</span><button type="button" class="button quiet" data-unlock>Enter licence key</button></p>
+            </section>
+            <script type="text/plain" id="sealed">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</script>
+          </div>
+
+          <nav class="pager" aria-label="Episode navigation">
+            <a class="button quiet" href="controllers.html">Previous</a>
+            <a class="button" data-finish hidden href="eloquent-models.html">Finish and continue: Eloquent models</a>
+          </nav>
+        </article>
+      </div>
+    </main>
+
+    <footer id="page-footer" class="bottom">
+      <div class="wrap">
+        <ul>
+          <li><a href="https://www.lumitum.com">Lumitum Oy</a> © <span id="footer-year">2027</span></li>
+          <li>Business ID: 3126163-3</li>
+        </ul>
+        <p>Progress is stored only in this browser. No account, no tracking.</p>
+      </div>
+    </footer>
+  </body>
+</html>
